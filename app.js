@@ -1,4 +1,6 @@
-/* QCM — révisions par chapitre.
+/* Cours — révisions par cours et par chapitre.
+ * Pages : accueil (mes cours) > page d'un cours > session > correction ; statistiques ; réglages.
+ * Le cours CIP est une page à part, cip/index.html, qui partage le code de synchronisation.
  * Fonctionne hors ligne : en local (double-clic sur index.html) ou installé comme application
  * (web app sur iPhone : Safari > Partager > « Sur l'écran d'accueil »). KaTeX est fourni dans lib/.
  * Les matières de la bibliothèque (banques/catalogue.json) s'installent et se mettent à jour seules.
@@ -17,6 +19,11 @@ const CLE_THEME = "qcm.theme";
 const CLE_REGLAGES = "qcm.reglages.v1";
 const CLE_BIBLIO = "qcm.bibliotheque.v1";
 const CACHE_BANQUES = "qcm-banques";
+/* Cours qui ont leur propre page (fiches, démonstrations, annales…) au lieu d'une liste de QCM. */
+const COURS_PAGES = [{
+  nom: "CIP", description: "Convergence, intégration, probabilités : fiches, QCM, démonstrations, cartes, annales et partiel blanc.",
+  lien: "cip/index.html", donnees: "cip-revision", progres: "cip-progres",
+}];
 const LETTRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const JOUR = 86400000;
 /* Répétition espacée (boîtes de Leitner) : intervalle en jours avant de revoir une question. */
@@ -259,7 +266,7 @@ async function lireFichiers(fichiers) {
 function afficherImport() {
   const boite = $("import-attente");
   if (!attente) { boite.hidden = true; return; }
-  boite.hidden = false; $("carte-import").open = true;
+  boite.hidden = false;
   const ul = $("import-fichiers"); ul.innerHTML = "";
   for (const l of attente) {
     if (l.erreur) ul.append(el("li", { class: "err" }, `✗ ${l.fichier} : ${l.erreur}`));
@@ -275,7 +282,7 @@ function afficherImport() {
   const suggeree = valides.map((l) => l.qcm.matiere).find(Boolean) || "";
   const sel = $("import-matiere"); sel.innerHTML = "";
   for (const nom of nomsMatieres()) sel.append(el("option", { value: nom }, nom));
-  sel.append(el("option", { value: NOUVELLE }, "➕ Nouvelle matière…"));
+  sel.append(el("option", { value: NOUVELLE }, "➕ Nouveau cours…"));
   const trouvee = nomsMatieres().find((n) => n.toLowerCase() === suggeree.toLowerCase());
   if (trouvee) sel.value = trouvee;
   else if (suggeree || !nomsMatieres().length) { sel.value = NOUVELLE; $("import-nouvelle").value = suggeree; }
@@ -293,12 +300,12 @@ function majChoixMatiere() {
   const cible = matieres[matiereCible()];
   const remplaces = cible ? attente.filter((l) => !l.erreur && cible.qcms.some((q) => q.fichier === l.fichier)).map((l) => l.fichier) : [];
   $("import-remplace").hidden = !remplaces.length;
-  $("import-remplace").textContent = `Déjà présent(s) dans cette matière, sera(ont) remplacé(s) : ${remplaces.join(", ")}. Ta progression sur ces questions est conservée.`;
+  $("import-remplace").textContent = `Déjà présent(s) dans ce cours, sera(ont) remplacé(s) : ${remplaces.join(", ")}. Ta progression sur ces questions est conservée.`;
 }
 
 function validerImport() {
   const nom = matiereCible();
-  if (!nom) { $("import-nouvelle").focus(); $("import-nouvelle").placeholder = "Indiquez un nom de matière"; return; }
+  if (!nom) { $("import-nouvelle").focus(); $("import-nouvelle").placeholder = "Indique un nom de cours"; return; }
   const m = (matieres[nom] ||= { nom, qcms: [] });
   const msgs = $("messages-import"); msgs.innerHTML = "";
   for (const l of attente) {
@@ -310,7 +317,8 @@ function validerImport() {
   }
   attente = null;
   ecrire(CLE_MATIERES, matieres);
-  ouvrirMatiere(nom);
+  afficherReglages();
+  msgs.append(el("li", {}, el("button", { class: "principal", onclick: () => ouvrirMatiere(nom) }, `Ouvrir ${nom}`)));
 }
 
 /* ---------- sauvegarde (export / restauration) ---------- */
@@ -323,7 +331,7 @@ function telecharger(nomFichier, objet) {
 const dateFichier = () => new Date().toISOString().slice(0, 10);
 
 function exporterSauvegarde() {
-  telecharger(`qcm-sauvegarde-${dateFichier()}.json`, {
+  telecharger(`cours-sauvegarde-${dateFichier()}.json`, {
     type: "qcm-sauvegarde", version: 1, date: new Date().toISOString(),
     matieres, progression, historique, signalements, reglages,
   });
@@ -332,7 +340,7 @@ function exporterSauvegarde() {
 function restaurerSauvegarde(d, nomFichier) {
   const msgs = $("messages-import");
   const nm = Object.keys(d.matieres || {}).length, np = Object.keys(d.progression || {}).length;
-  if (!confirm(`Restaurer la sauvegarde « ${nomFichier} » (${nm} matière(s), ${np} question(s) suivies) ?\nElle est fusionnée avec les données actuelles : rien n'est supprimé, la progression la plus récente est gardée.`)) return;
+  if (!confirm(`Restaurer la sauvegarde « ${nomFichier} » (${nm} cours, ${np} question(s) suivies) ?\nElle est fusionnée avec les données actuelles : rien n'est supprimé, la progression la plus récente est gardée.`)) return;
   for (const [nom, m] of Object.entries(d.matieres || {})) {
     const cible = (matieres[nom] ||= { nom, qcms: [] });
     if (m.fiche && !cible.fiche) cible.fiche = m.fiche;
@@ -349,7 +357,7 @@ function restaurerSauvegarde(d, nomFichier) {
   for (const [cle, s] of Object.entries(d.signalements || {})) if (!signalements[cle] || s.date > signalements[cle].date) signalements[cle] = s;
   ecrire(CLE_MATIERES, matieres); ecrire(CLE_PROGRES, progression); ecrire(CLE_HISTO, historique); ecrire(CLE_SIGNAL, signalements);
   msgs.append(el("li", { class: "ok" }, `✓ Sauvegarde « ${nomFichier} » restaurée.`));
-  afficherAccueil();
+  afficherReglages();
 }
 
 
@@ -368,7 +376,7 @@ async function chargerCatalogue() {
     if (!r.ok) throw new Error(r.status);
     catalogue = await r.json();
   } catch (e) {
-    biblioEtat = navigator.onLine === false ? "Hors ligne : les matières déjà installées restent disponibles." : "";
+    biblioEtat = navigator.onLine === false ? "Hors ligne : les cours déjà installés restent disponibles." : "";
     afficherBibliotheque();
     return;
   }
@@ -415,7 +423,7 @@ async function synchroniserBibliotheque(ajouter) {
     : nAjout || nMaj ? `${nAjout ? nAjout + " QCM ajouté(s)" : ""}${nAjout && nMaj ? ", " : ""}${nMaj ? nMaj + " QCM mis à jour" : ""}.`
     : "Tout est à jour.";
   if (!matieres[matiereCourante]) matiereCourante = nomsMatieres()[0] || null;
-  if (!$("vue-accueil").hidden) afficherAccueil(); else afficherBibliotheque();
+  rafraichirVue();
 }
 
 function afficherBibliotheque() {
@@ -429,23 +437,65 @@ function afficherBibliotheque() {
     ul.append(el("li", {},
       el("div", {}, el("strong", {}, m.nom), el("span", { class: "discret" }, ` — ${m.fichiers.length} QCM, ${nq} questions`),
         m.description && !installee ? el("div", { class: "discret" }, m.description) : null),
-      installee ? el("span", { class: "ok" }, "✓ installée")
+      installee ? el("span", { class: "ok" }, "✓ installé")
         : el("button", { class: "mini principal", onclick: () => synchroniserBibliotheque(m.nom) }, "Ajouter")));
   }
 }
 
-/* ---------- vues ---------- */
+/* ---------- vues ----------
+ * Chaque vue a une adresse (#cours/<nom>, #stats, #reglages…) : le retour du navigateur et du téléphone fonctionne. */
+const VUES = ["accueil", "cours", "session", "correction", "stats", "reglages"];
+const adresseVue = (nom) => (nom === "accueil" ? "" : nom === "cours" ? "#cours/" + encodeURIComponent(matiereCourante) : "#" + nom);
+const vueCourante = () => VUES.find((v) => !$("vue-" + v).hidden);
+
 function afficherVue(nom) {
-  for (const v of ["accueil", "session", "correction", "stats"]) $("vue-" + v).hidden = v !== nom;
-  $("nav-accueil").classList.toggle("active", nom === "accueil");
+  const adresse = adresseVue(nom), change = vueCourante() !== nom || location.hash !== adresse;
+  for (const v of VUES) $("vue-" + v).hidden = v !== nom;
+  $("nav-accueil").classList.toggle("active", nom === "accueil" || nom === "cours");
   $("nav-stats").classList.toggle("active", nom === "stats");
+  $("nav-reglages").classList.toggle("active", nom === "reglages");
+  document.title = (nom === "cours" ? matiereCourante + " | " : "") + "Cours";
   if (nom !== "session") arreterChrono();
-  window.scrollTo(0, 0);
+  if (location.hash !== adresse) history.pushState(null, "", adresse || location.pathname + location.search);
+  if (change) window.scrollTo(0, 0);
+}
+
+/* Affiche la vue correspondant à l'adresse. */
+function suivreAdresse() {
+  const [vue, nom] = location.hash.slice(1).split("/");
+  if (vue === "cours" && nom) {
+    const n = decodeURIComponent(nom);
+    if (matieres[n]) { matiereCourante = n; afficherCours(); return; }
+  }
+  if (vue === "stats") afficherStats();
+  else if (vue === "reglages") afficherReglages();
+  else if (vue === "session" && session && !session.termine) afficherSession();
+  else if (vue === "correction" && session?.termine) afficherCorrection();
+  else afficherAccueil();
+}
+
+/* Redessine la vue affichée après un changement de données (sauf session et correction). */
+function rafraichirVue() {
+  const vue = vueCourante();
+  if (vue === "accueil") afficherAccueil();
+  else if (vue === "cours") { if (matieres[matiereCourante]) afficherCours(); else afficherAccueil(); }
+  else if (vue === "stats") afficherStats();
+  else if (vue === "reglages") afficherReglages();
 }
 
 function ouvrirMatiere(nom) {
   matiereCourante = nom; ecrire(CLE_COURANTE, nom);
-  afficherAccueil();
+  afficherCours();
+}
+
+/* Carte d'un cours sur l'accueil. ouvrir : adresse (page à part) ou fonction. */
+function carteCours({ nom, description, dues, detail, maitrise, ouvrir }) {
+  const contenu = [
+    el("span", { class: "cours-tete" }, el("strong", {}, nom),
+      dues ? el("span", { class: "pastille" }, `${dues} à revoir`) : null),
+    description ? el("span", { class: "discret" }, description) : null,
+    el("span", { class: "cours-pied discret" }, detail ? el("span", {}, detail) : null, maitrise == null ? null : barre(maitrise, "Part du cours maîtrisée"))];
+  return typeof ouvrir === "string" ? el("a", { class: "cours", href: ouvrir }, contenu) : el("button", { class: "cours", onclick: ouvrir }, contenu);
 }
 
 function afficherAccueil() {
@@ -453,26 +503,39 @@ function afficherAccueil() {
   const enCours = session && !session.termine;
   $("reprise").hidden = !enCours;
   if (enCours) $("reprise-info").textContent = `${session.matiere}${session.mode === "examen" ? ", mode examen" : ""}, ${session.reponses.filter((r, i) => aRepondu(session.questions[i], r)).length}/${session.questions.length} répondues${nbConsultees(session) ? `, ${nbConsultees(session)} correction(s) consultée(s)` : ""}`;
-  $("btn-derniere-correction").hidden = !(session && session.termine);
-  afficherImport();
 
-  const noms = nomsMatieres();
-  $("carte-matieres").hidden = noms.length === 0 && !(session && session.termine);
-  if (!matieres[matiereCourante]) matiereCourante = noms[0] || null;
-
-  const menu = $("menu-matieres"); menu.innerHTML = "";
-  const maintenant = Date.now();
-  for (const nom of noms) {
-    const dues = questionsDe(nom).filter((x) => estDue(progression[x.cle], maintenant)).length;
-    menu.append(el("button", { class: nom === matiereCourante ? "active" : "", onclick: () => ouvrirMatiere(nom) },
-      nom, el("span", { class: "nb" }, `${matieres[nom].qcms.length} QCM`),
-      dues ? el("span", { class: "pastille", title: "Questions à revoir aujourd'hui" }, String(dues)) : null));
+  const liste = $("liste-cours"); liste.innerHTML = "";
+  const jour = new Date(), auj = `${jour.getFullYear()}-${String(jour.getMonth() + 1).padStart(2, "0")}-${String(jour.getDate()).padStart(2, "0")}`;
+  for (const c of COURS_PAGES) {
+    const suivis = Object.values(lire(c.donnees, null)?.i || {});
+    liste.append(carteCours({ nom: c.nom, description: c.description, ouvrir: c.lien, maitrise: lire(c.progres, 0), dues: suivis.filter((x) => x.d <= auj).length }));
   }
-  $("panneau-matiere").hidden = !matiereCourante;
-  if (matiereCourante) afficherMatiere();
+  for (const nom of nomsMatieres()) {
+    const m = matieres[nom], a = agreger(questionsDe(nom));
+    liste.append(carteCours({
+      nom, description: catalogue?.matieres?.find((x) => x.nom === nom)?.description, dues: a.dues,
+      detail: `${m.qcms.length} QCM, ${a.total} questions`, maitrise: pct(a.maitrisees, a.total) ?? 0, ouvrir: () => ouvrirMatiere(nom),
+    }));
+  }
+}
+
+function afficherReglages() {
+  afficherVue("reglages");
+  afficherImport();
   afficherSignalements();
   afficherBibliotheque();
-  if (attente || (!noms.length && location.protocol === "file:")) $("carte-import").open = true;
+  if (attente) $("carte-import").open = true;
+}
+
+/* Page d'un cours. */
+function afficherCours() {
+  afficherVue("cours");
+  const fin = session?.termine && session.matiere === matiereCourante;
+  $("btn-derniere-correction").hidden = !fin;
+  const m = matieres[matiereCourante];
+  $("lien-fiche-cours").hidden = !m.fiche;
+  if (m.fiche) $("lien-fiche-cours").href = m.fiche;
+  afficherMatiere();
 }
 
 function afficherMatiere() {
@@ -480,7 +543,7 @@ function afficherMatiere() {
   $("titre-matiere").textContent = m.nom;
   $("fiche-matiere").value = m.fiche || "";
   const div = $("liste-qcm"); div.innerHTML = "";
-  if (!m.qcms.length) div.append(el("p", { class: "discret" }, "Aucun QCM dans cette matière pour l'instant : importez un fichier ci-dessus."));
+  if (!m.qcms.length) div.append(el("p", { class: "discret" }, "Aucun QCM dans ce cours pour l'instant : importe un fichier depuis les Réglages."));
   m.qcms.forEach((q, iq) => {
     const nq = q.chapitres.reduce((s, c) => s + c.questions.length, 0);
     const caseQ = el("input", { type: "checkbox", class: "case-qcm", checked: true });
@@ -497,9 +560,9 @@ function afficherMatiere() {
     div.append(el("div", { class: "qcm" },
       el("div", { class: "qcm-entete" },
         el("label", {}, caseQ, html(q.titre), el("span", { class: "nb" }, `${nq} question(s)`), q.fichier ? el("span", { class: "fichier" }, q.fichier) : null),
-        el("button", { class: "mini", title: "Retirer ce QCM de la matière", onclick: () => {
+        el("button", { class: "mini", title: "Retirer ce QCM du cours", onclick: () => {
           if (!confirm(`Retirer « ${q.titre} » de ${m.nom} ?`)) return;
-          m.qcms.splice(iq, 1); ecrire(CLE_MATIERES, matieres); afficherAccueil();
+          m.qcms.splice(iq, 1); ecrire(CLE_MATIERES, matieres); afficherCours();
         } }, "Retirer")),
       chs));
   });
@@ -1038,7 +1101,7 @@ function afficherStats() {
   sel.innerHTML = "";
   for (const n of noms) sel.append(el("option", { value: n }, n));
   if (!noms.length) {
-    $("stats-tuiles").innerHTML = "<p class='discret'>Importez un QCM pour voir des statistiques.</p>";
+    $("stats-tuiles").innerHTML = "<p class='discret'>Aucun QCM installé pour l’instant.</p>";
     for (const id of ["stats-chapitres", "stats-notions", "stats-ratees"]) $(id).innerHTML = "";
     $("carte-notions").hidden = true; $("btn-reviser-ratees").hidden = true;
     afficherHistorique(); return;
@@ -1118,7 +1181,7 @@ function remplirStats(nom) {
     tn.append(tbn);
     $("notions-aide").textContent = "Triées de la moins réussie à la plus réussie.";
   } else {
-    $("notions-aide").textContent = "Aucune question de cette matière n'a de champ « notions » (ex. \"notions\": [\"Bode\", \"Marge de phase\"]). Ajoute-le dans les fichiers QCM pour un suivi plus fin que par chapitre (voir FORMAT.md).";
+    $("notions-aide").textContent = "Aucune question de ce cours n'a de champ « notions » (ex. \"notions\": [\"Bode\", \"Marge de phase\"]). Ajoute-le dans les fichiers QCM pour un suivi plus fin que par chapitre (voir FORMAT.md).";
   }
 
   // questions les plus ratées
@@ -1188,6 +1251,12 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btn-theme").addEventListener("click", () => appliquerTheme(THEMES[(THEMES.indexOf(document.documentElement.dataset.theme) + 1) % THEMES.length]));
   $("nav-accueil").addEventListener("click", () => afficherAccueil());
   $("nav-stats").addEventListener("click", () => afficherStats());
+  $("nav-reglages").addEventListener("click", () => afficherReglages());
+  $("retour-cours").addEventListener("click", (e) => { e.preventDefault(); afficherAccueil(); });
+  $("btn-stats-cours").addEventListener("click", () => afficherStats());
+  window.addEventListener("popstate", suivreAdresse);
+  // données modifiées dans un autre onglet ou dans la page CIP : l'accueil relit la progression au retour
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { rafraichirVue(); synchroniser({ lire: true }); } });
   $("stats-matiere").addEventListener("change", (e) => remplirStats(e.target.value));
   $("btn-reviser-ratees").addEventListener("click", () => {
     if (!rateesCourantes.length) return;
@@ -1220,10 +1289,10 @@ document.addEventListener("DOMContentLoaded", () => {
   $("fiche-matiere").addEventListener("change", (e) => {
     const m = matieres[matiereCourante]; if (!m) return;
     const v = e.target.value.trim(); if (v) m.fiche = v; else delete m.fiche;
-    ecrire(CLE_MATIERES, matieres);
+    ecrire(CLE_MATIERES, matieres); afficherCours();
   });
   $("btn-renommer-matiere").addEventListener("click", () => {
-    const ancien = matiereCourante, nom = (prompt("Nouveau nom de la matière :", ancien) || "").trim();
+    const ancien = matiereCourante, nom = (prompt("Nouveau nom du cours :", ancien) || "").trim();
     if (!nom || nom === ancien) return;
     if (matieres[nom]) { matieres[nom].qcms.push(...matieres[ancien].qcms); } // fusion si le nom existe
     else matieres[nom] = { ...matieres[ancien], nom };
@@ -1235,7 +1304,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ecrire(CLE_MATIERES, matieres); ecrire(CLE_PROGRES, progression); ecrire(CLE_SIGNAL, signalements); ouvrirMatiere(nom);
   });
   $("btn-supprimer-matiere").addEventListener("click", () => {
-    if (!confirm(`Supprimer la matière « ${matiereCourante} » et tous ses QCM de ce navigateur ?`)) return;
+    if (!confirm(`Supprimer le cours « ${matiereCourante} » et tous ses QCM de ce navigateur ?`)) return;
     if (catalogue?.matieres?.some((m) => m.nom === matiereCourante) && !biblio.ignorees.includes(matiereCourante)) {
       biblio.ignorees.push(matiereCourante);
       for (const k of Object.keys(biblio.versions)) if (k.startsWith(matiereCourante + "::")) delete biblio.versions[k];
@@ -1253,9 +1322,9 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btn-copier-signalements").addEventListener("click", async () => {
     const t = texteSignalements();
     try { await navigator.clipboard.writeText(t); $("msg-signalements").textContent = "Liste copiée : colle-la dans une conversation avec Claude pour faire corriger les questions."; }
-    catch { telecharger(`qcm-signalements-${dateFichier()}.txt`, t); $("msg-signalements").textContent = "Copie impossible ici : la liste a été téléchargée."; }
+    catch { telecharger(`cours-signalements-${dateFichier()}.txt`, t); $("msg-signalements").textContent = "Copie impossible ici : la liste a été téléchargée."; }
   });
-  $("btn-exporter-signalements").addEventListener("click", () => telecharger(`qcm-signalements-${dateFichier()}.json`, Object.values(signalements)));
+  $("btn-exporter-signalements").addEventListener("click", () => telecharger(`cours-signalements-${dateFichier()}.json`, Object.values(signalements)));
   $("btn-effacer-signalements").addEventListener("click", () => { if (confirm("Effacer tous les signalements ?")) { Object.keys(signalements).forEach(syncSupprimeSignal); signalements = {}; ecrire(CLE_SIGNAL, signalements); afficherSignalements(); } });
 
   // session
@@ -1301,7 +1370,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("filtre-erreurs").addEventListener("change", appliquerFiltre);
   $("btn-refaire-erreurs").addEventListener("click", () => refaire(true));
   $("btn-refaire-tout").addEventListener("click", () => refaire(false));
-  $("btn-accueil").addEventListener("click", afficherAccueil);
+  $("btn-accueil").addEventListener("click", () => (matieres[session?.matiere] ? ouvrirMatiere(session.matiere) : afficherAccueil()));
   $("btn-derniere-correction").addEventListener("click", afficherCorrection);
   $("lien-accueil").addEventListener("click", (e) => { e.preventDefault(); afficherAccueil(); });
 
@@ -1322,7 +1391,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Une session d'examen dont le temps est écoulé pendant l'absence se termine à la reprise.
   if (session && !session.termine && session.finPrevue && Date.now() >= session.finPrevue) terminer(true, "temps");
-  else afficherAccueil();
+  else suivreAdresse();
   initSync();
 });
 
@@ -1342,6 +1411,7 @@ const CLES_SYNCHRONISEES = new Set([CLE_SESSION, CLE_HISTO, CLE_PROGRES, CLE_SIG
 const SYNC_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 var syncMeta; // { code, sale, updateTime, derniere, histoEfface, signalSupprimes, reglagesMaj, sessionMaj }
 var syncEtat = { statut: "off", message: "" };
+let syncRevision = 0; // compte les modifications, pour repérer celles faites pendant un envoi
 let syncMinuteur = null, syncEnCours = null, syncRelancer = false;
 
 syncMeta = Object.assign({ code: "", sale: false, updateTime: "", derniere: 0, histoEfface: 0, signalSupprimes: {}, reglagesMaj: 0, sessionMaj: 0 }, lire(CLE_SYNC, {}));
@@ -1352,7 +1422,7 @@ function syncModifie(cle) {
   if (!syncMeta || !CLES_SYNCHRONISEES.has(cle)) return;
   if (cle === CLE_SESSION) syncMeta.sessionMaj = Date.now();
   if (cle === CLE_REGLAGES) syncMeta.reglagesMaj = Date.now();
-  syncMeta.sale = true; ecrireMeta();
+  syncMeta.sale = true; syncRevision++; ecrireMeta();
   if (syncActive()) { clearTimeout(syncMinuteur); syncMinuteur = setTimeout(() => synchroniser(), 1500); }
 }
 function syncSupprimeSignal(cle) { syncMeta.signalSupprimes[cle] = Date.now(); ecrireMeta(); }
@@ -1434,13 +1504,12 @@ function appliquerEtat(r) {
 }
 
 function rafraichirApresSync(ancienne) {
-  const vue = ["accueil", "session", "correction", "stats"].find((v) => !$("vue-" + v).hidden);
+  const vue = vueCourante();
   if (vue === "session") {
     if (session && !session.termine && ancienne && session.debut === ancienne.debut) { demarrerChrono(); afficherQuestion(); }
     else if (session && session.termine && ancienne && session.debut === ancienne.debut) afficherCorrection();
     else afficherAccueil();
-  } else if (vue === "accueil") afficherAccueil();
-  else if (vue === "stats") afficherStats();
+  } else rafraichirVue();
 }
 
 /* --- Firestore (API REST, sans bibliothèque) --- */
@@ -1480,26 +1549,27 @@ function synchroniser(opts = {}) {
   syncEnCours = (async () => {
     if (!navigator.onLine) { majSyncEtat("horsligne"); return; }
     majSyncEtat("encours");
+    let reussi = false;
     try {
       for (let essai = 0; essai < 4; essai++) {
         if (syncMeta.sale && syncMeta.updateTime && !opts.lire) {
-          const t = await ecrireDistant(etatLocal(), syncMeta.updateTime, opts.keepalive);
-          if (t) { syncMeta.updateTime = t; syncMeta.sale = false; break; }
+          const revision = syncRevision, t = await ecrireDistant(etatLocal(), syncMeta.updateTime, opts.keepalive);
+          if (t) { syncMeta.updateTime = t; syncMeta.sale = syncRevision !== revision; reussi = true; break; }
         }
         opts.lire = false;
         const d = await lireDistant();
-        if (d && d.updateTime === syncMeta.updateTime && !syncMeta.sale) break;
+        if (d && d.updateTime === syncMeta.updateTime && !syncMeta.sale) { reussi = true; break; }
         const local = etatLocal();
         const fusion = d ? fusionnerEtats(local, d.etat) : local;
         appliquerEtat(fusion);
         syncMeta.updateTime = d ? d.updateTime : "";
-        if (d && jsonStable(fusion) === jsonStable(fusionnerEtats(d.etat, {}))) { syncMeta.sale = false; break; }
-        const t = await ecrireDistant(etatLocal(), d ? d.updateTime : "", opts.keepalive);
-        if (t) { syncMeta.updateTime = t; syncMeta.sale = false; break; }
+        if (d && jsonStable(fusion) === jsonStable(fusionnerEtats(d.etat, {}))) { syncMeta.sale = false; reussi = true; break; }
+        const revision = syncRevision, t = await ecrireDistant(etatLocal(), d ? d.updateTime : "", opts.keepalive);
+        if (t) { syncMeta.updateTime = t; syncMeta.sale = syncRevision !== revision; reussi = true; break; }
         // quelqu'un a écrit entre-temps : on recommence
       }
       syncMeta.derniere = Date.now(); ecrireMeta();
-      majSyncEtat(syncMeta.sale ? "erreur" : "ok", syncMeta.sale ? "conflit répété, nouvel essai bientôt" : "");
+      majSyncEtat(reussi ? "ok" : "erreur", !reussi ? "conflit répété, nouvel essai bientôt" : "");
     } catch (e) {
       ecrireMeta();
       majSyncEtat(navigator.onLine ? "erreur" : "horsligne", e.message);
@@ -1538,7 +1608,7 @@ function afficherSync() {
   if (!syncMeta.code) {
     const champ = el("input", { type: "text", id: "sync-code-saisi", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off", autocapitalize: "characters", spellcheck: "false" });
     zone.append(
-      el("p", { class: "discret" }, "Ta progression et le QCM en cours se synchronisent tout seuls entre tes appareils (ordinateur, iPhone…). Tout continue de marcher hors ligne : la synchronisation se fait au retour du réseau."),
+      el("p", { class: "discret" }, "Ta progression dans tous les cours, CIP compris, et le QCM en cours se synchronisent tout seuls entre tes appareils (ordinateur, iPhone…). Tout continue de marcher hors ligne : la synchronisation se fait au retour du réseau."),
       el("p", {}, el("strong", {}, "Premier appareil : ")),
       el("div", { class: "boutons" }, el("button", { onclick: () => activerSync(nouveauCode(), true) }, "Créer mon code de synchronisation")),
       el("p", {}, el("strong", {}, "Autres appareils : "), "entre le code affiché sur le premier appareil."),
@@ -1559,7 +1629,7 @@ function afficherSync() {
   zone.append(
     el("p", { class: "sync-statut " + syncEtat.statut }, libelles[syncEtat.statut] || ""),
     el("p", {}, "Code de cet appareil : ", el("code", { class: "sync-code" }, code)),
-    el("p", { class: "discret" }, "Entre ce code sur tes autres appareils (Accueil › Synchronisation). Garde-le pour toi : il donne accès à ta progression."),
+    el("p", { class: "discret" }, "Entre ce code sur tes autres appareils (Réglages › Synchronisation). Garde-le pour toi : il donne accès à ta progression."),
     el("div", { class: "boutons" },
       el("button", { class: "mini", onclick: async (e) => { try { await navigator.clipboard.writeText(code); e.target.textContent = "Copié ✓"; } catch { prompt("Code de synchronisation :", code); } } }, "Copier le code"),
       el("button", { class: "mini", onclick: () => synchroniser({ lire: true }) }, "Synchroniser maintenant"),
@@ -1584,7 +1654,7 @@ async function activerSync(code, nouveau) {
 function initSync() {
   const nav = document.querySelector(".nav-principale");
   if (nav && !$("sync-indicateur")) {
-    nav.prepend(el("button", { id: "sync-indicateur", class: "onglet sync-indicateur", hidden: true, onclick: () => { afficherAccueil(); $("carte-sync")?.scrollIntoView({ behavior: "smooth" }); } }, "☁︎"));
+    nav.prepend(el("button", { id: "sync-indicateur", class: "onglet sync-indicateur", hidden: true, onclick: () => afficherReglages() }, "☁︎"));
   }
   majSyncEtat(syncActive() ? (navigator.onLine ? "encours" : "horsligne") : "off");
   synchroniser({ lire: true });

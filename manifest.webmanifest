@@ -1,7 +1,7 @@
 {
-  "name": "QCM — révisions",
-  "short_name": "QCM",
-  "description": "QCM de révision hors ligne : questions de cours, exercices, corrections détaillées, répétition espacée.",
+  "name": "Cours",
+  "short_name": "Cours",
+  "description": "Révisions hors ligne, cours par cours : fiches, QCM, démonstrations, annales, répétition espacée.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

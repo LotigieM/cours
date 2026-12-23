@@ -1,4 +1,4 @@
-# QCM — révisions par chapitre
+# Cours — révisions par cours
 
 Web app installable (iPhone, Android, ordinateur), qui fonctionne **hors ligne** une fois ouverte.
 
@@ -6,7 +6,7 @@ Web app installable (iPhone, Android, ordinateur), qui fonctionne **hors ligne**
 
 1. Ouvrir l'adresse du site dans **Safari**.
 2. Bouton **Partager** (carré avec flèche) → **Sur l'écran d'accueil** → Ajouter.
-3. L'icône « QCM » s'ouvre en plein écran, même sans réseau.
+3. L'icône « Cours » s'ouvre en plein écran, même sans réseau.
 
 Les matières de la **bibliothèque** (`banques/`) s'installent toutes seules au premier lancement,
 et se mettent à jour quand de nouvelles versions sont publiées (« Vérifier les mises à jour » dans la carte Bibliothèque).
@@ -24,11 +24,21 @@ En local sans serveur, on peut aussi double-cliquer sur `index.html` (pas de bib
 
 Systèmes électroniques et Ingénierie hyperfréquences sont générés par `python3 outils/construire_se.py` et `python3 outils/construire_hf.py` (sources `outils/se/q*.py`, `outils/hf/q*.py`, schémas circuitikz compilés en SVG avec `latex` + `dvisvgm`).
 
+## Pages
+
+- **Mes cours** (accueil) : une carte par cours, avec ce qui est à revoir et la part maîtrisée.
+- **Un cours** (`#cours/<nom>`) : fiche, révision du jour, choix des QCM et des chapitres, session, correction.
+- **CIP** (`cip/index.html`) : cours à part, avec ses fiches, QCM, démonstrations, cartes, annales et partiel blanc.
+  Le fichier est généré ailleurs (projet CIP) ; après l'avoir remplacé, relancer `python3 outils/construire.py`.
+- **Statistiques** (`#stats`) et **Réglages** (`#reglages`) : synchronisation, apparence, cours installés, signalements, sauvegarde, import.
+
+Les clés de stockage gardent leur ancien préfixe `qcm.` pour ne pas perdre la progression existante.
+
 ## Utilisation
 
-1. **Importer** un ou plusieurs fichiers `.json` (glisser-déposer ou clic), puis **choisir la matière**
-   (existante ou « ➕ Nouvelle matière… »). Réimporter un fichier du même nom le met à jour, sans perdre la progression.
-2. **Mes matières** : cliquez sur une matière, cochez les QCM et les chapitres à inclure.
+1. **Importer** (Réglages) un ou plusieurs fichiers `.json` (glisser-déposer ou clic), puis **choisir le cours**
+   (existante ou « ➕ Nouveau cours… »). Réimporter un fichier du même nom le met à jour, sans perdre la progression.
+2. **Mes cours** : ouvrez un cours, cochez les QCM et les chapitres à inclure.
    - **Révision du jour** : les questions dues aujourd'hui (répétition espacée) et quelques nouvelles.
    - Ou une session libre : nombre de questions, mélange, **confiance**, **mode examen** (chrono + points négatifs).
 3. **Session** : pas de correction avant la fin. Navigation par numéros, « à revoir », confiance Sûr / Hésitant / Deviné,
@@ -39,7 +49,7 @@ Systèmes électroniques et Ingénierie hyperfréquences sont générés par `py
 6. **Sauvegarde** : « Exporter ma progression » crée un fichier ; l'importer dans un autre navigateur restaure tout.
 7. **Questions signalées** : « Copier la liste » puis la coller à Claude pour faire corriger les fichiers.
 
-Thème clair / sombre / automatique : bouton en haut à droite. Toucher un schéma l'agrandit.
+Thème clair / sombre / automatique : dans les Réglages. Toucher un schéma l'agrandit.
 
 Clavier pendant la session : `1`–`9` pour cocher, `←` / `→` pour naviguer.
 
@@ -58,10 +68,12 @@ Gardez vos `.json` comme source de vérité et exportez une sauvegarde de temps 
 
 ## Synchronisation entre appareils
 
-Accueil › « Synchronisation entre appareils » : sur le premier appareil, « Créer mon code de synchronisation » ;
+Réglages › « Synchronisation entre appareils » : sur le premier appareil, « Créer mon code de synchronisation » ;
 sur les autres, entrer ce code (16 caractères). La progression, l'historique, les signalements, les réglages,
 les QCM importés à la main et le QCM en cours se synchronisent alors tout seuls (au lancement, au retour au
 premier plan, toutes les 20 s et après chaque réponse). Tout reste utilisable hors ligne.
+
+CIP utilise le même code, avec son propre document `qcm-sync/<code>-CIP`.
 
 Stockage : un document Firebase Firestore `qcm-sync/<code>` (projet défini par `SYNC_PROJET` dans app.js).
 Règles de sécurité Firestore à utiliser :

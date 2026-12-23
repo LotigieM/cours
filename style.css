@@ -383,3 +383,20 @@ pre.code code { background: none; padding: 0; font-size: inherit; white-space: p
 .sync-statut.erreur { color: var(--rouge); }
 .sync-statut.horsligne, .sync-statut.encours { color: var(--discret); }
 .sync-saisie input { font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .05em; min-width: 0; flex: 1 1 12em; max-width: 16em; }
+
+/* ---------- accueil : mes cours, page d'un cours ---------- */
+.titre-page { font-size: 1.5rem; margin: .2rem 0 1rem; }
+.fil { margin: 0 0 .6rem; }
+.fil a { text-decoration: none; display: inline-block; padding: .4rem 0; }
+.liste-cours { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: .9rem; }
+.cours { display: flex; flex-direction: column; gap: .5rem; text-align: left; padding: 1.1rem 1.2rem; border: 1px solid var(--bord); border-radius: 10px; background: var(--carte); color: var(--texte); text-decoration: none; box-shadow: var(--ombre); }
+.cours:hover { border-color: var(--accent); }
+.cours-tete { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-size: 1.12rem; }
+.cours-tete .pastille { white-space: nowrap; font-size: .78rem; padding: .05rem .6rem; }
+.cours-pied { display: flex; justify-content: space-between; align-items: center; gap: .4rem 1rem; flex-wrap: wrap; margin-top: auto; }
+.cours-pied .jauge { flex: 1 1 9rem; }
+#carte-cours .entete-matiere { border-top: 0; padding-top: 0; }
+#carte-cours .entete-matiere h2 { margin: 0; font-size: 1.35rem; }
+.bouton { padding: .45rem .9rem; border-radius: 7px; border: 1px solid var(--bord); text-decoration: none; color: var(--texte); }
+.bouton:hover { border-color: var(--accent); }
+@media (max-width: 600px) { .topbar { gap: .2rem .6rem; } .nav-principale { gap: 0; } .onglet { padding: .5rem .55rem; } }

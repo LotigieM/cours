@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="QCM">
+<meta name="apple-mobile-web-app-title" content="Cours">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
 <meta name="color-scheme" content="light dark">
-<title>QCM — révisions</title>
+<title>Cours</title>
 <link rel="stylesheet" href="lib/katex/katex.min.css">
 <link rel="stylesheet" href="style.css">
 <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("qcm.theme")) || "auto"; } catch (e) {}</script>
@@ -22,11 +22,11 @@
 </head>
 <body>
 <header class="topbar">
-  <h1><a href="#" id="lien-accueil">QCM</a></h1>
+  <h1><a href="#" id="lien-accueil">Cours</a></h1>
   <nav class="nav-principale">
-    <button id="nav-accueil" class="onglet">Accueil</button>
+    <button id="nav-accueil" class="onglet">Mes cours</button>
     <button id="nav-stats" class="onglet">Statistiques</button>
-    <button id="btn-theme" class="onglet" title="Changer le thème">◐ Auto</button>
+    <button id="nav-reglages" class="onglet">Réglages</button>
   </nav>
 </header>
 
@@ -41,42 +41,20 @@
       </div>
     </div>
 
-    <details class="carte" id="carte-import">
-      <summary><h2>Importer mes propres QCM (.json)</h2></summary>
-      <div id="zone-depot" class="zone-depot" tabindex="0">
-        <p><strong>Glissez-déposez</strong> vos fichiers <code>.json</code> ici,<br>ou <label class="lien">cliquez pour choisir<input id="input-fichiers" type="file" accept=".json,application/json" multiple hidden></label>.</p>
-        <p class="discret">Vous choisirez ensuite la matière. Une sauvegarde de progression se restaure de la même façon.</p>
-      </div>
+    <h2 class="titre-page">Mes cours</h2>
+    <div id="liste-cours" class="liste-cours"></div>
+  </section>
 
-      <div id="import-attente" class="import-attente" hidden>
-        <ul id="import-fichiers" class="messages"></ul>
-        <div class="ligne">
-          <label class="champ">Matière
-            <select id="import-matiere"></select>
-          </label>
-          <label class="champ" id="import-nouvelle-label">Nom de la nouvelle matière
-            <input id="import-nouvelle" type="text" placeholder="ex. Modélisation">
-          </label>
-        </div>
-        <p id="import-remplace" class="discret" hidden></p>
-        <div class="boutons">
-          <button id="btn-importer" class="principal">Importer</button>
-          <button id="btn-annuler-import">Annuler</button>
-        </div>
-      </div>
-      <ul id="messages-import" class="messages"></ul>
-    </details>
-
-    <div class="carte" id="carte-matieres" hidden>
-      <h2>Mes matières</h2>
-      <nav id="menu-matieres" class="menu-matieres"></nav>
-
+  <!-- ============ PAGE D'UN COURS ============ -->
+  <section id="vue-cours" class="vue" hidden>
+    <p class="fil"><a href="./" id="retour-cours">‹ Mes cours</a></p>
+    <div class="carte" id="carte-cours">
       <div id="panneau-matiere">
         <div class="entete-matiere">
-          <h3 id="titre-matiere"></h3>
+          <h2 id="titre-matiere"></h2>
           <span class="boutons-matiere">
-            <button class="mini" id="btn-renommer-matiere">Renommer</button>
-            <button class="mini danger" id="btn-supprimer-matiere">Supprimer la matière</button>
+            <a id="lien-fiche-cours" class="bouton" target="_blank" rel="noopener" hidden>Fiche de révision</a>
+            <button id="btn-stats-cours">Statistiques</button>
           </span>
         </div>
 
@@ -127,14 +105,32 @@
         <button id="btn-demarrer" class="principal grand">Commencer la session</button>
 
         <details class="reglages-matiere">
-          <summary>Fiche PDF de la matière</summary>
-          <label class="champ">Chemin de la fiche, relatif au dossier QCM
+          <summary>Gérer ce cours</summary>
+          <div class="boutons">
+            <button class="mini" id="btn-renommer-matiere">Renommer</button>
+            <button class="mini danger" id="btn-supprimer-matiere">Supprimer le cours</button>
+          </div>
+          <label class="champ">Chemin de la fiche PDF, relatif au dossier du site
             <input id="fiche-matiere" type="text" placeholder="../Modélisation/Fiches_Modelisation.pdf">
           </label>
           <p class="discret">Sert aux liens « Voir la fiche » de la correction quand le fichier QCM indique seulement un numéro de page.</p>
         </details>
       </div>
       <button id="btn-derniere-correction" class="grand" hidden>Revoir la correction de la dernière session</button>
+    </div>
+  </section>
+
+  <!-- ============ RÉGLAGES ============ -->
+  <section id="vue-reglages" class="vue" hidden>
+    <h2 class="titre-page">Réglages</h2>
+    <div class="carte" id="carte-sync">
+      <h2>Synchronisation entre appareils</h2>
+      <div id="sync-zone"></div>
+    </div>
+
+    <div class="carte">
+      <h2>Apparence</h2>
+      <button id="btn-theme" title="Changer le thème">◐ Auto</button>
     </div>
 
     <div class="carte" id="carte-signalements" hidden>
@@ -149,7 +145,7 @@
     </div>
 
     <div class="carte" id="carte-biblio" hidden>
-      <h2>Bibliothèque</h2>
+      <h2>Cours installés</h2>
       <p class="discret" id="biblio-info"></p>
       <ul id="biblio-liste" class="biblio-liste"></ul>
       <div class="boutons">
@@ -157,16 +153,37 @@
       </div>
     </div>
 
-    <div class="carte" id="carte-sync">
-      <h2>Synchronisation entre appareils</h2>
-      <div id="sync-zone"></div>
-    </div>
-
     <div class="carte">
       <h2>Sauvegarde</h2>
-      <p class="discret">Exporte tes matières, ta progression, ton historique et tes signalements dans un fichier. Pour les récupérer sur un autre navigateur ou un autre ordinateur, importe ce fichier dans la zone ci-dessus.</p>
+      <p class="discret">Exporte tes cours, ta progression, ton historique et tes signalements dans un fichier. Pour les récupérer sur un autre navigateur ou un autre ordinateur, importe ce fichier ci-dessous. La progression de CIP s'exporte depuis l'accueil de CIP.</p>
       <button id="btn-exporter-sauvegarde">Exporter ma progression</button>
     </div>
+
+    <details class="carte" id="carte-import">
+      <summary><h2>Importer mes propres QCM (.json)</h2></summary>
+      <div id="zone-depot" class="zone-depot" tabindex="0">
+        <p><strong>Glissez-déposez</strong> vos fichiers <code>.json</code> ici,<br>ou <label class="lien">cliquez pour choisir<input id="input-fichiers" type="file" accept=".json,application/json" multiple hidden></label>.</p>
+        <p class="discret">Tu choisiras ensuite le cours. Une sauvegarde de progression se restaure de la même façon.</p>
+      </div>
+
+      <div id="import-attente" class="import-attente" hidden>
+        <ul id="import-fichiers" class="messages"></ul>
+        <div class="ligne">
+          <label class="champ">Cours
+            <select id="import-matiere"></select>
+          </label>
+          <label class="champ" id="import-nouvelle-label">Nom du nouveau cours
+            <input id="import-nouvelle" type="text" placeholder="ex. Modélisation">
+          </label>
+        </div>
+        <p id="import-remplace" class="discret" hidden></p>
+        <div class="boutons">
+          <button id="btn-importer" class="principal">Importer</button>
+          <button id="btn-annuler-import">Annuler</button>
+        </div>
+      </div>
+      <ul id="messages-import" class="messages"></ul>
+    </details>
   </section>
 
   <!-- ============ SESSION ============ -->
@@ -236,7 +253,7 @@
       <div class="boutons">
         <button id="btn-refaire-erreurs" class="principal">Refaire les questions ratées</button>
         <button id="btn-refaire-tout">Refaire la même session</button>
-        <button id="btn-accueil">Retour à l'accueil</button>
+        <button id="btn-accueil">Retour au cours</button>
       </div>
       <div class="legende">
         <span><i class="l-bonne"></i> à cocher</span>
@@ -253,7 +270,7 @@
   <section id="vue-stats" class="vue" hidden>
     <div class="carte">
       <h2>Statistiques</h2>
-      <label class="champ">Matière <select id="stats-matiere"></select></label>
+      <label class="champ">Cours <select id="stats-matiere"></select></label>
       <div id="stats-tuiles" class="tuiles"></div>
     </div>
     <div class="carte">
@@ -273,7 +290,7 @@
     </div>
     <div class="carte" id="carte-historique">
       <h3>Historique des sessions</h3>
-      <div class="table-defile"><table class="historique"><thead><tr><th>Date</th><th>Matière</th><th>QCM</th><th>Mode</th><th>Score</th></tr></thead><tbody id="historique"></tbody></table></div>
+      <div class="table-defile"><table class="historique"><thead><tr><th>Date</th><th>Cours</th><th>QCM</th><th>Mode</th><th>Score</th></tr></thead><tbody id="historique"></tbody></table></div>
       <button class="mini" id="btn-effacer-historique">Effacer l'historique</button>
     </div>
   </section>
