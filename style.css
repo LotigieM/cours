@@ -386,6 +386,7 @@ pre.code code { background: none; padding: 0; font-size: inherit; white-space: p
 
 /* ---------- accueil : mes cours, page d'un cours ---------- */
 .titre-page { font-size: 1.5rem; margin: .2rem 0 1rem; }
+.titre-jeux { margin-top: 2rem; }
 .fil { margin: 0 0 .6rem; }
 .fil a { text-decoration: none; display: inline-block; padding: .4rem 0; }
 .liste-cours { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: .9rem; }

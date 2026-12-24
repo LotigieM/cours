@@ -31,6 +31,8 @@ Systèmes électroniques et Ingénierie hyperfréquences sont générés par `py
 - **CIP** (`cip/index.html`) : cours à part, avec ses fiches, QCM, démonstrations, cartes, annales et partiel blanc.
 - **PQS** (`pqs/index.html`) : cours à part, avec ses fiches, QCM, calculs à données variables, simulations, ordres de grandeur, formules, méthodes, cartes, annales et examen blanc.
   Ces deux fichiers sont générés ailleurs ; après en avoir remplacé un, relancer `python3 outils/construire.py`.
+- **Undercover** (`undercover/index.html`) : jeu de soirée à un seul téléphone, sans lien avec les cours.
+  Les paires de mots sont dans `undercover/mots.js` ; après une modification, relancer `python3 outils/construire.py`.
 - **Statistiques** (`#stats`) et **Réglages** (`#reglages`) : synchronisation, apparence, cours installés, signalements, sauvegarde, import.
 
 Les clés de stockage gardent leur ancien préfixe `qcm.` pour ne pas perdre la progression existante.

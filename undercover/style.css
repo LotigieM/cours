@@ -1,0 +1,115 @@
+/* Undercover. Chaque écran : une couleur en haut, l'encre en bas, et les silhouettes qui sortent de l'encre. */
+@font-face { font-family: "Bricolage"; src: url("bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
+:root {
+  --encre: #1d1a4b; --encre-2: #2c2866; --encre-3: #444090;
+  --craie: #f1efff; --brume: #b9b4ea; --soleil: #ffc53d;
+  --fond: var(--soleil);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--encre); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--craie); font: 500 1.06rem/1.4 "Bricolage", system-ui, sans-serif; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+
+.ecran { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; }
+.fixe { height: 100vh; height: 100dvh; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.haut {
+  position: relative; background: var(--fond); color: var(--encre); overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 1rem) 1.4rem 0;
+}
+.fixe .haut { flex: 1; min-height: 0; }
+.bas { background: var(--encre); padding: 1.3rem 1.4rem calc(env(safe-area-inset-bottom) + 1.3rem); display: flex; flex-direction: column; gap: .8rem; }
+.defile { flex: 1; }
+@media (min-width: 561px) { html { background: #131133; } }
+
+.geant { font-weight: 800; font-size: clamp(2.4rem, calc(var(--t, 1) * 19vw), calc(var(--t, 1) * 6.6rem)); line-height: .92; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.phrase { font-size: 1.25rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.geant + .phrase, .phrase + .geant { margin-top: .5rem; }
+.petit { color: var(--brume); font-size: .97rem; }
+
+.sortie { color: inherit; font-weight: 600; text-decoration: none; align-self: flex-start; padding: .5rem .5rem .5rem 0; background: none; border: 0; font-size: 1rem; font-family: inherit; cursor: pointer; }
+
+/* silhouettes */
+.perso { display: block; overflow: visible; transform: translateY(1px); }
+.scene { display: flex; justify-content: center; align-items: flex-end; min-height: 0; }
+.fixe .scene { flex: 1; margin-top: 1rem; }
+.scene > .perso { width: auto; height: 100%; max-height: 330px; max-width: 100%; }
+.foule { display: flex; justify-content: center; align-items: flex-end; margin: 1.4rem -1.4rem 0; }
+.foule .perso { flex: 0 1 112px; min-width: 0; margin: 0 -1.5%; }
+.foule .perso:nth-child(3n+2) { flex-basis: 140px; }
+.foule .perso:nth-child(4n) { flex-basis: 92px; }
+.yeux { transition: transform .25s; }
+.fermes, .cache .ouverts { display: none; }
+.cache .fermes { display: block; }
+
+/* boutons */
+.btn {
+  font: 700 1.2rem/1.2 "Bricolage", system-ui, sans-serif; letter-spacing: -.01em; width: 100%; min-height: 3.7rem; padding: .8rem 1rem;
+  border: 0; border-radius: 1.1rem; background: var(--fond); color: var(--encre); cursor: pointer; touch-action: manipulation;
+}
+.btn:active { transform: scale(.98); }
+.btn.second { background: var(--encre-2); color: var(--craie); }
+.btn:disabled { background: var(--encre-2); color: var(--brume); cursor: default; transform: none; }
+.lien { font: inherit; color: var(--brume); background: none; border: 0; padding: .6rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; align-self: center; }
+:focus-visible { outline: 3px solid var(--craie); outline-offset: 3px; }
+.haut :focus-visible { outline-color: var(--encre); }
+
+/* préparation */
+.bloc { padding: .6rem 0 1.1rem; }
+.bloc h2, summary { font-size: 1.45rem; font-weight: 750; letter-spacing: -.025em; margin-bottom: .6rem; }
+.joueurs li { display: flex; align-items: center; gap: .7rem; border-bottom: 1px solid var(--encre-3); }
+.pastille { flex: none; width: 2.7rem; height: 2.7rem; border-radius: 50%; overflow: hidden; background: var(--c); display: grid; place-items: end center; }
+.pastille .perso { width: 82%; }
+input[type=text] { font: 600 1.15rem "Bricolage", system-ui, sans-serif; color: var(--craie); background: none; border: 0; min-width: 0; width: 100%; padding: .95rem 0; border-radius: .3rem; }
+.joueurs li:focus-within, .paire:focus-within { border-color: var(--fond); box-shadow: 0 1px 0 var(--fond); }
+input[type=text]:focus-visible { outline: none; }
+input::placeholder { color: var(--brume); opacity: 1; }
+.rond { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: var(--encre-2); color: var(--craie); font: 700 1.4rem/1 "Bricolage", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+.rond:disabled { opacity: .35; }
+.rond.nu { background: none; color: var(--brume); }
+.compteur { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+.compteur > div { flex: 1; }
+.compteur strong { font-weight: 700; font-size: 1.15rem; }
+.compteur output { min-width: 1.8rem; text-align: center; font-weight: 800; font-size: 1.5rem; }
+.themes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.themes button { font: 600 1.02rem "Bricolage", system-ui, sans-serif; padding: .7rem 1rem; border-radius: 2rem; border: 2px solid var(--encre-3); background: none; color: var(--brume); cursor: pointer; touch-action: manipulation; }
+.themes [aria-pressed=true] { background: var(--craie); border-color: var(--craie); color: var(--encre); }
+summary { cursor: pointer; padding: .4rem 0; margin: 0; }
+details p { margin: .5rem 0; color: var(--craie); }
+.paire { display: grid; grid-template-columns: 1fr 1fr auto; gap: .8rem; align-items: center; border-bottom: 1px solid var(--encre-3); }
+.collant { position: sticky; bottom: 0; background: var(--encre); padding: .8rem 0 calc(env(safe-area-inset-bottom) + .8rem); margin-bottom: calc(-1 * env(safe-area-inset-bottom) - 1.3rem); }
+
+/* mot secret */
+.carte-mot {
+  position: absolute; z-index: 2; inset: calc(env(safe-area-inset-top) + 1rem) 1rem auto; min-height: 46%;
+  background: var(--craie); color: var(--encre); border-radius: 1.6rem; padding: 1.5rem 1.2rem;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: .5rem;
+  transform: translateY(-125%) rotate(-3deg); visibility: hidden; transition: transform .16s ease-in, visibility 0s .16s;
+}
+.vu .carte-mot { transform: none; visibility: visible; transition: transform .24s cubic-bezier(.2, 1.3, .4, 1); }
+.carte-mot .geant { font-size: clamp(1.6rem, calc(var(--t, 1) * 15vw), calc(var(--t, 1) * 5rem)); hyphens: auto; overflow-wrap: break-word; }
+.maintien { min-height: 5rem; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* listes en jeu */
+.ordre li, .votes li { border-bottom: 1px solid var(--encre-3); }
+.ordre button, .votes button { width: 100%; display: flex; align-items: center; gap: .8rem; padding: .55rem 0; background: none; border: 0; color: inherit; font: 650 1.15rem "Bricolage", system-ui, sans-serif; text-align: left; cursor: pointer; touch-action: manipulation; }
+.ordre small { margin-left: auto; font-size: .92rem; font-weight: 500; color: var(--brume); }
+.votes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.votes li { border: 0; }
+.votes button { padding: .6rem; border-radius: 1.1rem; background: var(--encre-2); overflow-wrap: anywhere; line-height: 1.1; min-height: 4rem; }
+.votes [aria-pressed=true] { background: var(--c); color: var(--encre); }
+.votes [aria-pressed=true] .pastille { background: var(--craie); }
+.duel { display: grid; gap: .1rem; }
+.duel div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--encre-3); padding: .6rem 0; }
+.duel dd { margin: 0; font-weight: 750; font-size: 1.3rem; text-align: right; }
+.duel dt { color: var(--brume); }
+.scores li { display: flex; align-items: center; gap: .8rem; padding: .5rem 0; border-bottom: 1px solid var(--encre-3); font-weight: 650; }
+.scores span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
+.scores small { display: block; color: var(--brume); font-weight: 500; font-size: .92rem; }
+.scores b { font-weight: 800; font-size: 1.3rem; }
+.saisie { border-bottom: 3px solid var(--fond) !important; font-size: 1.5rem !important; border-radius: 0 !important; }
+
+@media (max-height: 620px) { .fixe .geant { font-size: calc(var(--t, 1) * 3.4rem); } .bas { gap: .5rem; padding-top: .9rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
