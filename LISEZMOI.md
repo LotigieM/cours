@@ -29,7 +29,8 @@ Systèmes électroniques et Ingénierie hyperfréquences sont générés par `py
 - **Mes cours** (accueil) : une carte par cours, avec ce qui est à revoir et la part maîtrisée.
 - **Un cours** (`#cours/<nom>`) : fiche, révision du jour, choix des QCM et des chapitres, session, correction.
 - **CIP** (`cip/index.html`) : cours à part, avec ses fiches, QCM, démonstrations, cartes, annales et partiel blanc.
-  Le fichier est généré ailleurs (projet CIP) ; après l'avoir remplacé, relancer `python3 outils/construire.py`.
+- **PQS** (`pqs/index.html`) : cours à part, avec ses fiches, QCM, calculs à données variables, simulations, ordres de grandeur, formules, méthodes, cartes, annales et examen blanc.
+  Ces deux fichiers sont générés ailleurs ; après en avoir remplacé un, relancer `python3 outils/construire.py`.
 - **Statistiques** (`#stats`) et **Réglages** (`#reglages`) : synchronisation, apparence, cours installés, signalements, sauvegarde, import.
 
 Les clés de stockage gardent leur ancien préfixe `qcm.` pour ne pas perdre la progression existante.
@@ -73,7 +74,7 @@ sur les autres, entrer ce code (16 caractères). La progression, l'historique, l
 les QCM importés à la main et le QCM en cours se synchronisent alors tout seuls (au lancement, au retour au
 premier plan, toutes les 20 s et après chaque réponse). Tout reste utilisable hors ligne.
 
-CIP utilise le même code, avec son propre document `qcm-sync/<code>-CIP`.
+CIP et PQS utilisent le même code, avec chacun leur document : `qcm-sync/<code>-CIP` et `qcm-sync/<code>-PQS`.
 
 Stockage : un document Firebase Firestore `qcm-sync/<code>` (projet défini par `SYNC_PROJET` dans app.js).
 Règles de sécurité Firestore à utiliser :

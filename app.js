@@ -1,6 +1,6 @@
 /* Cours — révisions par cours et par chapitre.
  * Pages : accueil (mes cours) > page d'un cours > session > correction ; statistiques ; réglages.
- * Le cours CIP est une page à part, cip/index.html, qui partage le code de synchronisation.
+ * CIP et PQS sont des pages à part (cip/index.html, pqs/index.html), qui partagent le code de synchronisation.
  * Fonctionne hors ligne : en local (double-clic sur index.html) ou installé comme application
  * (web app sur iPhone : Safari > Partager > « Sur l'écran d'accueil »). KaTeX est fourni dans lib/.
  * Les matières de la bibliothèque (banques/catalogue.json) s'installent et se mettent à jour seules.
@@ -23,6 +23,9 @@ const CACHE_BANQUES = "qcm-banques";
 const COURS_PAGES = [{
   nom: "CIP", description: "Convergence, intégration, probabilités : fiches, QCM, démonstrations, cartes, annales et partiel blanc.",
   lien: "cip/index.html", donnees: "cip-revision", progres: "cip-progres",
+}, {
+  nom: "PQS", description: "Physique quantique et statistique : fiches, QCM, calculs, simulations, ordres de grandeur, cartes, annales et examen blanc.",
+  lien: "pqs/index.html", donnees: "pqs-revision", progres: "pqs-progres",
 }];
 const LETTRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const JOUR = 86400000;
@@ -1255,7 +1258,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("retour-cours").addEventListener("click", (e) => { e.preventDefault(); afficherAccueil(); });
   $("btn-stats-cours").addEventListener("click", () => afficherStats());
   window.addEventListener("popstate", suivreAdresse);
-  // données modifiées dans un autre onglet ou dans la page CIP : l'accueil relit la progression au retour
+  // données modifiées dans un autre onglet ou dans la page d'un cours à part (CIP, PQS) : l'accueil relit la progression au retour
   window.addEventListener("pageshow", (e) => { if (e.persisted) { rafraichirVue(); synchroniser({ lire: true }); } });
   $("stats-matiere").addEventListener("change", (e) => remplirStats(e.target.value));
   $("btn-reviser-ratees").addEventListener("click", () => {
@@ -1608,7 +1611,7 @@ function afficherSync() {
   if (!syncMeta.code) {
     const champ = el("input", { type: "text", id: "sync-code-saisi", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off", autocapitalize: "characters", spellcheck: "false" });
     zone.append(
-      el("p", { class: "discret" }, "Ta progression dans tous les cours, CIP compris, et le QCM en cours se synchronisent tout seuls entre tes appareils (ordinateur, iPhone…). Tout continue de marcher hors ligne : la synchronisation se fait au retour du réseau."),
+      el("p", { class: "discret" }, "Ta progression dans tous les cours, CIP et PQS compris, et le QCM en cours se synchronisent tout seuls entre tes appareils (ordinateur, iPhone…). Tout continue de marcher hors ligne : la synchronisation se fait au retour du réseau."),
       el("p", {}, el("strong", {}, "Premier appareil : ")),
       el("div", { class: "boutons" }, el("button", { onclick: () => activerSync(nouveauCode(), true) }, "Créer mon code de synchronisation")),
       el("p", {}, el("strong", {}, "Autres appareils : "), "entre le code affiché sur le premier appareil."),
