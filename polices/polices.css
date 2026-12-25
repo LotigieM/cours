@@ -1,0 +1,4 @@
+/* Latin Modern, la police de LaTeX (GUST e-foundry, licence GUST Font License), servie localement. */
+@font-face { font-family: "Latin Modern"; font-weight: 400; font-display: swap; src: url(lm-regular.woff2) format("woff2"); }
+@font-face { font-family: "Latin Modern"; font-weight: 400; font-style: italic; font-display: swap; src: url(lm-italic.woff2) format("woff2"); }
+@font-face { font-family: "Latin Modern"; font-weight: 700; font-display: swap; src: url(lm-bold.woff2) format("woff2"); }

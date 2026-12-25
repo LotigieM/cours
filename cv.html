@@ -5,30 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV</title>
 <link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="preload" href="polices/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="polices/polices.css">
 <link rel="stylesheet" href="site.css">
 <script src="site.js"></script>
 </head>
 <!-- Remplace chaque <span class="trou">…</span> par ton texte. Pour ajouter une ligne, copie un bloc <div>…</div>. -->
 <body>
-<header>
+<nav aria-label="Rubriques">
   <a href="./">Accueil</a>
-  <nav aria-label="Rubriques">
-    <a href="./#projets">Projets</a>
-    <a href="./#cours">Cours</a>
-    <a href="./#jeux">Jeux</a>
-    <a href="./#aime">Ce que j'aime</a>
-    <a href="cv.html" aria-current="page">CV</a>
-  </nav>
-</header>
+  <a href="./#projets">Projets</a>
+  <a href="./#cours">Cours</a>
+  <a href="./#jeux">Jeux</a>
+  <a href="cv.html" aria-current="page">CV</a>
+</nav>
 
 <main>
-  <section>
+  <header>
     <h1><span class="trou">Prénom Nom</span></h1>
-    <div>
-      <p><span class="trou">Ce que tu cherches, en une phrase.</span></p>
-      <p class="ecran"><button type="button" id="imprimer">Imprimer ou enregistrer en PDF</button></p>
-    </div>
-  </section>
+    <p><span class="trou">Ce que tu cherches, en une phrase</span></p>
+    <p class="ecran"><button type="button" id="imprimer">Imprimer ou enregistrer en PDF</button></p>
+  </header>
 
   <section>
     <h2>Formation</h2>

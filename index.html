@@ -6,6 +6,8 @@
 <title>Site personnel</title>
 <meta name="description" content="Site personnel : présentation, projets, cours, jeux et CV.">
 <link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="preload" href="polices/lm-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="polices/polices.css">
 <link rel="stylesheet" href="site.css">
 <script src="site.js"></script>
 </head>
@@ -15,26 +17,23 @@
   Remplace la balise entière par ton texte, ici et dans cv.html.
 -->
 <body>
-<header>
-  <h1><span class="trou">Prénom Nom</span></h1>
-  <nav aria-label="Rubriques">
-    <a href="./#projets">Projets</a>
-    <a href="./#cours">Cours</a>
-    <a href="./#jeux">Jeux</a>
-    <a href="./#aime">Ce que j'aime</a>
-    <a href="cv.html">CV</a>
-  </nav>
-</header>
+<nav aria-label="Rubriques">
+  <a href="#projets">Projets</a>
+  <a href="#cours">Cours</a>
+  <a href="#jeux">Jeux</a>
+  <a href="#aime">Ce que j’aime</a>
+  <a href="cv.html">CV</a>
+</nav>
 
 <main>
-  <section id="resume">
-    <h2>Présentation</h2>
-    <div>
-      <p><span class="trou">Études ou métier, école, ville.</span></p>
-      <p><span class="trou">Deux ou trois phrases de présentation : ce que tu fais, ce qui t'intéresse, ce que tu cherches.</span></p>
-      <p><a href="cv.html">Voir mon CV</a></p>
-    </div>
-  </section>
+  <header>
+    <h1><span class="trou">Prénom Nom</span></h1>
+    <p><span class="trou">Études ou métier, école, ville</span></p>
+  </header>
+
+  <div class="resume" id="resume">
+    <p><strong>Résumé.</strong> <span class="trou">Deux ou trois phrases de présentation : ce que tu fais, ce qui t’intéresse, ce que tu cherches.</span></p>
+  </div>
 
   <section id="projets">
     <h2>Projets</h2>
@@ -68,7 +67,7 @@
   </section>
 
   <section id="aime">
-    <h2>Ce que j'aime</h2>
+    <h2>Ce que j’aime</h2>
     <div>
       <p><span class="trou">Livres, films, musique, sport, voyages : quelques lignes ou une liste.</span></p>
     </div>
