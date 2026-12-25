@@ -1,5 +1,0 @@
-/* Polices du site, servies localement (licence SIL OFL, voir les fichiers LICENCE). */
-@font-face { font-family: "Playwrite FR"; font-weight: 400; font-display: swap; src: url(playwrite-fr.woff2) format("woff2"); }
-@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(alegreya-sans-400.woff2) format("woff2"); }
-@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-style: italic; font-display: swap; src: url(alegreya-sans-400i.woff2) format("woff2"); }
-@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(alegreya-sans-700.woff2) format("woff2"); }

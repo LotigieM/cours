@@ -2,118 +2,81 @@
 <html lang="fr" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f2f2a" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site personnel</title>
-<meta name="description" content="Mon site : qui je suis, ce que j'aime, mon CV, mes projets, mes cours et mes jeux.">
-<link rel="icon" type="image/svg+xml" href="dessins/icone.svg">
-<link rel="preload" href="polices/playwrite-fr.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Site personnel : présentation, projets, cours, jeux et CV.">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
 <link rel="stylesheet" href="site.css">
 <script src="site.js"></script>
 </head>
 <!--
   POUR REMPLIR LE SITE
-  Tout ce qui manque est dans une balise <span class="trou">…</span>.
-  Remplace la balise entière par ton texte, par exemple :
-      Je m'appelle <span class="trou">prénom</span>.   devient   Je m'appelle Camille.
-  Le CV est dans cv.html et se remplit de la même façon.
+  Tout ce qui manque est dans une balise <span class="trou">…</span> (texte gris).
+  Remplace la balise entière par ton texte, ici et dans cv.html.
 -->
 <body>
-<header class="entete">
+<header>
+  <h1><span class="trou">Prénom Nom</span></h1>
   <nav aria-label="Rubriques">
-    <a href="#resume">Résumé</a>
-    <a href="#projets">Projets</a>
-    <a href="#cours">Cours</a>
-    <a href="#jeux">Jeux</a>
-    <a href="#aime">Ce que j'aime</a>
+    <a href="./#projets">Projets</a>
+    <a href="./#cours">Cours</a>
+    <a href="./#jeux">Jeux</a>
+    <a href="./#aime">Ce que j'aime</a>
     <a href="cv.html">CV</a>
   </nav>
 </header>
 
 <main>
-  <section class="ouverture">
-    <div class="presentation">
-      <h1>Bonjour, je&nbsp;m'appelle <span class="trou">prénom</span>.</h1>
-      <p>Ici, je range ce que je construis, ce que j'apprends et ce que j'aime. Le site est tout neuf&nbsp;: les blancs se rempliront petit à petit.</p>
-      <p>En ce moment, j'écris un <a href="#projets">moteur de rendu 3D en&nbsp;C</a>.</p>
-    </div>
-    <figure class="croquis rayons">
-      <div>
-        <img src="dessins/rayons.svg" width="900" height="540" alt="Croquis au stylo : depuis un œil, un rayon traverse un pixel de l'écran, touche une sphère, puis repart vers une lampe.">
-        <span style="left:5%;top:77%">œil</span>
-        <span style="left:28%;top:95%">écran</span>
-        <span style="left:66%;top:9%">lampe</span>
-        <span style="left:88%;top:99%">ombre</span>
-      </div>
-      <figcaption>Le principe&nbsp;: suivre la lumière à l'envers, de l'œil jusqu'à la lampe.</figcaption>
-    </figure>
-  </section>
-
   <section id="resume">
-    <h2>Résumé</h2>
-    <p>Je suis <span class="trou">études ou métier</span> à <span class="trou">école, ville</span>. Je m'intéresse surtout à <span class="trou">un ou deux domaines</span>, et j'ai commencé par <span class="trou">comment ça a débuté</span>.</p>
-    <p>Plus tard, j'aimerais <span class="trou long">ce que tu veux faire</span></p>
-    <p>Le détail est dans <a href="cv.html">mon CV</a>.</p>
+    <h2>Présentation</h2>
+    <div>
+      <p><span class="trou">Études ou métier, école, ville.</span></p>
+      <p><span class="trou">Deux ou trois phrases de présentation : ce que tu fais, ce qui t'intéresse, ce que tu cherches.</span></p>
+      <p><a href="cv.html">Voir mon CV</a></p>
+    </div>
   </section>
 
   <section id="projets">
     <h2>Projets</h2>
-    <h3>Un moteur de rendu 3D, en C</h3>
-    <p>Le but est d'obtenir des images réalistes en simulant le trajet de la lumière&nbsp;: reflets, verre, lentilles, ombres douces. Tout sera écrit en C, sans bibliothèque, à partir d'un fichier vide.</p>
-    <!-- Pour cocher une étape : ajoute class="fait" sur son <li>. -->
-    <ol class="etapes">
-      <li>Écrire une première image, un simple dégradé</li>
-      <li>Afficher une sphère</li>
-      <li>Ajouter la lumière diffuse et les ombres douces</li>
-      <li>Simuler le miroir, le verre et la lentille</li>
-      <li>Charger des modèles 3D et calculer l'image finale</li>
-    </ol>
-    <p class="note">Projet en cours. Les images arriveront ici au fur et à mesure.</p>
+    <div>
+      <h3>Moteur de rendu 3D en C</h3>
+      <p class="date">Décembre 2026, en cours</p>
+      <p>Un programme qui calcule des images réalistes en simulant le trajet de la lumière : reflets, verre, lentilles, ombres douces. Il sera écrit en C, sans bibliothèque. Les premières images seront publiées ici.</p>
+    </div>
   </section>
 
   <section id="cours">
     <h2>Cours</h2>
-    <div class="cote">
-      <div>
-      <p>Pour réviser, j'ai rassemblé mes cours dans une <a href="cours.html">application</a> qui marche aussi hors ligne. Elle retient ce qui est su et ce qu'il faut revoir.</p>
-    <dl class="liste">
-      <div><dt><a href="cip/index.html">CIP</a></dt><dd>Convergence, intégration, probabilités</dd></div>
-      <div><dt><a href="pqs/index.html">PQS</a></dt><dd>Physique quantique et statistique</dd></div>
-      <div><dt><a href="cours.html#cours/Syst%C3%A8mes%20%C3%A9lectroniques">Systèmes électroniques</a></dt><dd>AOP, filtres, diodes, MOSFET, logique, VHDL</dd></div>
-      <div><dt><a href="cours.html#cours/Ing%C3%A9nierie%20hyperfr%C3%A9quences">Hyperfréquences</a></dt><dd>Lignes, adaptation, matrice S, antennes</dd></div>
-      <div><dt><a href="cours.html#cours/Mod%C3%A9lisation">Modélisation</a></dt><dd>Représentation d'état, Laplace, Bode, automates</dd></div>
-    </dl>
-      </div>
-      <img class="croquis" src="dessins/circuit.svg" width="330" height="230" alt="Croquis d'un montage amplificateur inverseur.">
+    <div>
+      <p>Mes fiches et mes QCM, réunis dans une <a href="cours.html">application de révision</a> qui fonctionne aussi hors ligne.</p>
+      <ul>
+        <li><a href="cip/index.html">Convergence, intégration, probabilités</a></li>
+        <li><a href="pqs/index.html">Physique quantique et statistique</a></li>
+        <li><a href="cours.html#cours/Syst%C3%A8mes%20%C3%A9lectroniques">Systèmes électroniques</a></li>
+        <li><a href="cours.html#cours/Ing%C3%A9nierie%20hyperfr%C3%A9quences">Ingénierie hyperfréquences</a></li>
+        <li><a href="cours.html#cours/Mod%C3%A9lisation">Modélisation</a></li>
+      </ul>
     </div>
   </section>
 
   <section id="jeux">
     <h2>Jeux</h2>
-    <div class="cote">
-      <div>
-        <h3><a href="undercover/index.html">Undercover</a></h3>
-        <p>Tout le monde reçoit le même mot, sauf une personne. À vous de trouver qui. On joue de 3 à 20, avec un seul téléphone à se passer.</p>
-      </div>
-      <img class="croquis" src="dessins/undercover.svg" width="520" height="210" alt="Croquis de quatre joueurs avec leur carte ; l'un porte un chapeau et des lunettes noires.">
+    <div>
+      <h3><a href="undercover/index.html">Undercover</a></h3>
+      <p>Tout le monde reçoit le même mot, sauf une personne. Il faut trouver qui. De 3 à 20 joueurs, avec un seul téléphone.</p>
     </div>
   </section>
 
   <section id="aime">
     <h2>Ce que j'aime</h2>
-    <dl class="liste">
-      <div><dt>Un livre</dt><dd><span class="trou long">titre, et pourquoi</span></dd></div>
-      <div><dt>Un film</dt><dd><span class="trou long">titre, et pourquoi</span></dd></div>
-      <div><dt>Une musique</dt><dd><span class="trou long">morceau ou artiste</span></dd></div>
-      <div><dt>Un sport</dt><dd><span class="trou long">lequel, depuis quand</span></dd></div>
-      <div><dt>Un endroit</dt><dd><span class="trou long">où, et ce qu'on y fait</span></dd></div>
-    </dl>
+    <div>
+      <p><span class="trou">Livres, films, musique, sport, voyages : quelques lignes ou une liste.</span></p>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p>Pour m'écrire&nbsp;: <span class="trou">adresse e-mail</span></p>
+  <p>Contact : <span class="trou">adresse e-mail</span></p>
 </footer>
 </body>
 </html>

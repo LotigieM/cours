@@ -8,8 +8,7 @@
 Chaque information manquante est une balise `<span class="trou">…</span>` dans `index.html` ou `cv.html` :
 remplacer la balise entière par le texte. Puis lancer `python3 outils/construire.py` et publier (git push).
 
-Le style est dans `site.css`, les polices dans `polices/`, les croquis dans `dessins/`
-(dessinés par `python3 outils/croquis.py`). Le site est public : tout ce qui y est écrit est lisible par tous.
+Le style est dans `site.css`. Le site est public : tout ce qui y est écrit est lisible par tous.
 
 # Application « Cours »
 
