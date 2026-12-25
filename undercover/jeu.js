@@ -87,7 +87,7 @@ function prepa() {
     <button class="rond" data-role="${cle}" data-d="-1" aria-label="Moins : ${nom}" ${cfg[cle] < 1 || intrus <= 1 ? "disabled" : ""}>−</button><output>${cfg[cle]}</output>
     <button class="rond" data-role="${cle}" data-d="1" aria-label="Plus : ${nom}" ${intrus >= maxIntrus() ? "disabled" : ""}>+</button></div>`;
   const scores = cfg.joueurs.some((j) => j.score);
-  ecran(`<header class="haut"><a class="sortie" href="../index.html">‹ Cours</a>
+  ecran(`<header class="haut"><a class="sortie" href="../index.html#jeux">‹ Retour</a>
     ${geant("Undercover")}<p class="phrase">Vous avez presque tous le même mot. Démasquez les autres.</p>${foule(cfg.joueurs)}</header>
   <div class="bas defile">
     <section class="bloc"><h2>${n} joueurs</h2>

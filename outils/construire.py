@@ -32,8 +32,9 @@ for m in json.loads((R / "outils/matieres.json").read_text()):
     print(f"{m['nom']} : {len(fichiers)} QCM, {sum(f['questions'] for f in fichiers)} questions, {len(ressources)} ressources")
 (R / "banques/catalogue.json").write_text(json.dumps(cat, ensure_ascii=False, indent=1))
 
-coquille = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "cip/index.html", "pqs/index.html"]
+coquille = ["./", "index.html", "cv.html", "site.css", "site.js", "cours.html", "app.js", "style.css", "manifest.webmanifest", "cip/index.html", "pqs/index.html"]
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "undercover").iterdir() if p.suffix != ".txt")
+coquille += sorted(p.relative_to(R).as_posix() for d in ("polices", "dessins") for p in (R / d).iterdir() if p.suffix != ".txt")
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "icones").glob("*.png"))
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "lib").rglob("*") if p.is_file() and p.name != "LICENSE")
 emp = hashlib.sha1()

@@ -3,305 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f4f8f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Cours">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icones/icone-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
-<meta name="color-scheme" content="light dark">
-<title>Cours</title>
-<link rel="stylesheet" href="lib/katex/katex.min.css">
-<link rel="stylesheet" href="style.css">
-<script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("qcm.theme")) || "auto"; } catch (e) {}</script>
-<script defer src="lib/katex/katex.min.js"></script>
-<script defer src="lib/katex/contrib/auto-render.min.js"></script>
-<script defer src="app.js"></script>
+<meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f2f2a" media="(prefers-color-scheme: dark)">
+<title>Site personnel</title>
+<meta name="description" content="Mon site : qui je suis, ce que j'aime, mon CV, mes projets, mes cours et mes jeux.">
+<link rel="icon" type="image/svg+xml" href="dessins/icone.svg">
+<link rel="preload" href="polices/playwrite-fr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 </head>
+<!--
+  POUR REMPLIR LE SITE
+  Tout ce qui manque est dans une balise <span class="trou">…</span>.
+  Remplace la balise entière par ton texte, par exemple :
+      Je m'appelle <span class="trou">prénom</span>.   devient   Je m'appelle Camille.
+  Le CV est dans cv.html et se remplit de la même façon.
+-->
 <body>
-<header class="topbar">
-  <h1><a href="#" id="lien-accueil">Cours</a></h1>
-  <nav class="nav-principale">
-    <button id="nav-accueil" class="onglet">Mes cours</button>
-    <button id="nav-stats" class="onglet">Statistiques</button>
-    <button id="nav-reglages" class="onglet">Réglages</button>
+<header class="entete">
+  <nav aria-label="Rubriques">
+    <a href="#resume">Résumé</a>
+    <a href="#projets">Projets</a>
+    <a href="#cours">Cours</a>
+    <a href="#jeux">Jeux</a>
+    <a href="#aime">Ce que j'aime</a>
+    <a href="cv.html">CV</a>
   </nav>
 </header>
 
 <main>
-  <!-- ============ ACCUEIL ============ -->
-  <section id="vue-accueil" class="vue">
-    <div id="reprise" class="carte alerte" hidden>
-      <p>Une session est en cours (<span id="reprise-info"></span>).</p>
-      <div class="boutons">
-        <button id="btn-reprendre" class="principal">Reprendre</button>
-        <button id="btn-abandonner">Abandonner</button>
-      </div>
+  <section class="ouverture">
+    <div class="presentation">
+      <h1>Bonjour, je&nbsp;m'appelle <span class="trou">prénom</span>.</h1>
+      <p>Ici, je range ce que je construis, ce que j'apprends et ce que j'aime. Le site est tout neuf&nbsp;: les blancs se rempliront petit à petit.</p>
+      <p>En ce moment, j'écris un <a href="#projets">moteur de rendu 3D en&nbsp;C</a>.</p>
     </div>
+    <figure class="croquis rayons">
+      <div>
+        <img src="dessins/rayons.svg" width="900" height="540" alt="Croquis au stylo : depuis un œil, un rayon traverse un pixel de l'écran, touche une sphère, puis repart vers une lampe.">
+        <span style="left:5%;top:77%">œil</span>
+        <span style="left:28%;top:95%">écran</span>
+        <span style="left:66%;top:9%">lampe</span>
+        <span style="left:88%;top:99%">ombre</span>
+      </div>
+      <figcaption>Le principe&nbsp;: suivre la lumière à l'envers, de l'œil jusqu'à la lampe.</figcaption>
+    </figure>
+  </section>
 
-    <h2 class="titre-page">Mes cours</h2>
-    <div id="liste-cours" class="liste-cours"></div>
+  <section id="resume">
+    <h2>Résumé</h2>
+    <p>Je suis <span class="trou">études ou métier</span> à <span class="trou">école, ville</span>. Je m'intéresse surtout à <span class="trou">un ou deux domaines</span>, et j'ai commencé par <span class="trou">comment ça a débuté</span>.</p>
+    <p>Plus tard, j'aimerais <span class="trou long">ce que tu veux faire</span></p>
+    <p>Le détail est dans <a href="cv.html">mon CV</a>.</p>
+  </section>
 
-    <h2 class="titre-page titre-jeux">Jeux</h2>
-    <div class="liste-cours">
-      <a class="cours" href="undercover/index.html">
-        <span class="cours-tete"><strong>Undercover</strong></span>
-        <span class="discret">Trouvez qui n'a pas le même mot. De 3 à 20 joueurs, avec un seul téléphone à se passer.</span>
-      </a>
+  <section id="projets">
+    <h2>Projets</h2>
+    <h3>Un moteur de rendu 3D, en C</h3>
+    <p>Le but est d'obtenir des images réalistes en simulant le trajet de la lumière&nbsp;: reflets, verre, lentilles, ombres douces. Tout sera écrit en C, sans bibliothèque, à partir d'un fichier vide.</p>
+    <!-- Pour cocher une étape : ajoute class="fait" sur son <li>. -->
+    <ol class="etapes">
+      <li>Écrire une première image, un simple dégradé</li>
+      <li>Afficher une sphère</li>
+      <li>Ajouter la lumière diffuse et les ombres douces</li>
+      <li>Simuler le miroir, le verre et la lentille</li>
+      <li>Charger des modèles 3D et calculer l'image finale</li>
+    </ol>
+    <p class="note">Projet en cours. Les images arriveront ici au fur et à mesure.</p>
+  </section>
+
+  <section id="cours">
+    <h2>Cours</h2>
+    <div class="cote">
+      <div>
+      <p>Pour réviser, j'ai rassemblé mes cours dans une <a href="cours.html">application</a> qui marche aussi hors ligne. Elle retient ce qui est su et ce qu'il faut revoir.</p>
+    <dl class="liste">
+      <div><dt><a href="cip/index.html">CIP</a></dt><dd>Convergence, intégration, probabilités</dd></div>
+      <div><dt><a href="pqs/index.html">PQS</a></dt><dd>Physique quantique et statistique</dd></div>
+      <div><dt><a href="cours.html#cours/Syst%C3%A8mes%20%C3%A9lectroniques">Systèmes électroniques</a></dt><dd>AOP, filtres, diodes, MOSFET, logique, VHDL</dd></div>
+      <div><dt><a href="cours.html#cours/Ing%C3%A9nierie%20hyperfr%C3%A9quences">Hyperfréquences</a></dt><dd>Lignes, adaptation, matrice S, antennes</dd></div>
+      <div><dt><a href="cours.html#cours/Mod%C3%A9lisation">Modélisation</a></dt><dd>Représentation d'état, Laplace, Bode, automates</dd></div>
+    </dl>
+      </div>
+      <img class="croquis" src="dessins/circuit.svg" width="330" height="230" alt="Croquis d'un montage amplificateur inverseur.">
     </div>
   </section>
 
-  <!-- ============ PAGE D'UN COURS ============ -->
-  <section id="vue-cours" class="vue" hidden>
-    <p class="fil"><a href="./" id="retour-cours">‹ Mes cours</a></p>
-    <div class="carte" id="carte-cours">
-      <div id="panneau-matiere">
-        <div class="entete-matiere">
-          <h2 id="titre-matiere"></h2>
-          <span class="boutons-matiere">
-            <a id="lien-fiche-cours" class="bouton" target="_blank" rel="noopener" hidden>Fiche de révision</a>
-            <button id="btn-stats-cours">Statistiques</button>
-          </span>
-        </div>
-
-        <div class="bloc-jour" id="bloc-jour">
-          <div>
-            <strong>Révision du jour</strong>
-            <p id="jour-info" class="discret"></p>
-          </div>
-          <div class="jour-actions">
-            <label class="discret">Nouvelles questions max.
-              <input id="nb-nouvelles" type="number" min="0" value="10">
-            </label>
-            <button id="btn-jour" class="principal">Lancer la révision du jour</button>
-          </div>
-        </div>
-
-        <p class="discret">Cochez les QCM (et éventuellement les chapitres) à inclure.
-          <button type="button" class="mini" id="btn-tous">tout</button> <button type="button" class="mini" id="btn-aucun">rien</button></p>
-        <div id="liste-qcm" class="liste-qcm"></div>
-
-        <div class="options-session">
-          <label class="champ">Nombre de questions
-            <input id="nb-questions" type="number" min="1" value="10">
-            <span class="discret" id="nb-dispo"></span>
-          </label>
-          <div class="cases">
-            <label class="case"><input type="checkbox" id="opt-melanger-q" checked> Mélanger les questions</label>
-            <label class="case"><input type="checkbox" id="opt-melanger-c" checked> Mélanger les propositions</label>
-            <label class="case"><input type="checkbox" id="opt-confiance" checked> Indiquer ma confiance</label>
-            <label class="case" title="La correction et l'explication s'affichent dès que tu valides chaque question"><input type="checkbox" id="opt-immediat"> Correction à chaque réponse</label>
-            <label class="case"><input type="checkbox" id="opt-examen"> Mode examen</label>
-          </div>
-          <div id="options-examen" class="options-examen" hidden>
-            <label>Durée (minutes)
-              <input id="exam-duree" type="number" min="1" value="20">
-            </label>
-            <label>Pénalité par case fausse
-              <select id="exam-penalite">
-                <option value="0">0 (pas de points négatifs)</option>
-                <option value="0.25">−0,25 point</option>
-                <option value="0.5" selected>−0,5 point</option>
-                <option value="1">−1 point</option>
-              </select>
-            </label>
-            <p class="discret">Chaque question vaut 1 point, réparti entre ses bonnes cases. Chaque case cochée à tort retire la pénalité. Une question vaut au minimum −1 et 0 si elle est laissée vide. La session se termine toute seule à la fin du temps.</p>
-          </div>
-        </div>
-        <button id="btn-demarrer" class="principal grand">Commencer la session</button>
-
-        <details class="reglages-matiere">
-          <summary>Gérer ce cours</summary>
-          <div class="boutons">
-            <button class="mini" id="btn-renommer-matiere">Renommer</button>
-            <button class="mini danger" id="btn-supprimer-matiere">Supprimer le cours</button>
-          </div>
-          <label class="champ">Chemin de la fiche PDF, relatif au dossier du site
-            <input id="fiche-matiere" type="text" placeholder="../Modélisation/Fiches_Modelisation.pdf">
-          </label>
-          <p class="discret">Sert aux liens « Voir la fiche » de la correction quand le fichier QCM indique seulement un numéro de page.</p>
-        </details>
+  <section id="jeux">
+    <h2>Jeux</h2>
+    <div class="cote">
+      <div>
+        <h3><a href="undercover/index.html">Undercover</a></h3>
+        <p>Tout le monde reçoit le même mot, sauf une personne. À vous de trouver qui. On joue de 3 à 20, avec un seul téléphone à se passer.</p>
       </div>
-      <button id="btn-derniere-correction" class="grand" hidden>Revoir la correction de la dernière session</button>
+      <img class="croquis" src="dessins/undercover.svg" width="520" height="210" alt="Croquis de quatre joueurs avec leur carte ; l'un porte un chapeau et des lunettes noires.">
     </div>
   </section>
 
-  <!-- ============ RÉGLAGES ============ -->
-  <section id="vue-reglages" class="vue" hidden>
-    <h2 class="titre-page">Réglages</h2>
-    <div class="carte" id="carte-sync">
-      <h2>Synchronisation entre appareils</h2>
-      <div id="sync-zone"></div>
-    </div>
-
-    <div class="carte">
-      <h2>Apparence</h2>
-      <button id="btn-theme" title="Changer le thème">◐ Auto</button>
-    </div>
-
-    <div class="carte" id="carte-signalements" hidden>
-      <h2>Questions signalées <span id="nb-signalements" class="nb"></span></h2>
-      <ul id="liste-signalements" class="liste-signalements"></ul>
-      <div class="boutons">
-        <button id="btn-copier-signalements" class="principal">Copier la liste</button>
-        <button id="btn-exporter-signalements">Exporter (.json)</button>
-        <button id="btn-effacer-signalements" class="danger">Tout effacer</button>
-      </div>
-      <p id="msg-signalements" class="discret"></p>
-    </div>
-
-    <div class="carte" id="carte-biblio" hidden>
-      <h2>Cours installés</h2>
-      <p class="discret" id="biblio-info"></p>
-      <ul id="biblio-liste" class="biblio-liste"></ul>
-      <div class="boutons">
-        <button id="btn-biblio-maj" class="mini">Rechercher des mises à jour</button>
-      </div>
-    </div>
-
-    <div class="carte">
-      <h2>Sauvegarde</h2>
-      <p class="discret">Exporte tes cours, ta progression, ton historique et tes signalements dans un fichier. Pour les récupérer sur un autre navigateur ou un autre ordinateur, importe ce fichier ci-dessous. La progression de CIP et celle de PQS s'exportent depuis l'accueil de chacun de ces deux cours.</p>
-      <button id="btn-exporter-sauvegarde">Exporter ma progression</button>
-    </div>
-
-    <details class="carte" id="carte-import">
-      <summary><h2>Importer mes propres QCM (.json)</h2></summary>
-      <div id="zone-depot" class="zone-depot" tabindex="0">
-        <p><strong>Glissez-déposez</strong> vos fichiers <code>.json</code> ici,<br>ou <label class="lien">cliquez pour choisir<input id="input-fichiers" type="file" accept=".json,application/json" multiple hidden></label>.</p>
-        <p class="discret">Tu choisiras ensuite le cours. Une sauvegarde de progression se restaure de la même façon.</p>
-      </div>
-
-      <div id="import-attente" class="import-attente" hidden>
-        <ul id="import-fichiers" class="messages"></ul>
-        <div class="ligne">
-          <label class="champ">Cours
-            <select id="import-matiere"></select>
-          </label>
-          <label class="champ" id="import-nouvelle-label">Nom du nouveau cours
-            <input id="import-nouvelle" type="text" placeholder="ex. Modélisation">
-          </label>
-        </div>
-        <p id="import-remplace" class="discret" hidden></p>
-        <div class="boutons">
-          <button id="btn-importer" class="principal">Importer</button>
-          <button id="btn-annuler-import">Annuler</button>
-        </div>
-      </div>
-      <ul id="messages-import" class="messages"></ul>
-    </details>
-  </section>
-
-  <!-- ============ SESSION ============ -->
-  <section id="vue-session" class="vue" hidden>
-    <div class="entete-session">
-      <span id="session-titre"></span>
-      <span id="chrono" class="chrono" hidden></span>
-      <span id="session-compteur"></span>
-    </div>
-    <div class="progression"><div id="barre-progression"></div></div>
-    <nav id="palette" class="palette" aria-label="Questions"></nav>
-
-    <article class="carte question">
-      <p class="chapitre-question" id="q-chapitre"></p>
-      <div class="enonce" id="q-enonce"></div>
-      <div id="q-schema"></div>
-      <p class="consigne" id="q-consigne"></p>
-      <div id="q-choix" class="choix"></div>
-      <div id="q-num" class="reponse-num" hidden>
-        <input id="q-num-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Votre réponse">
-        <span id="q-num-unite" class="unite"></span>
-      </div>
-      <div id="q-confiance" class="confiance">
-        <span class="discret">Confiance :</span>
-        <button data-c="sur">Sûr</button>
-        <button data-c="hesitant">Hésitant</button>
-        <button data-c="devine">Deviné</button>
-      </div>
-      <div class="pied-question">
-        <label class="case drapeau"><input type="checkbox" id="q-drapeau"> Marquer « à revoir »</label>
-        <span class="actions-question">
-          <button class="principal" id="btn-valider" hidden>Valider ma réponse</button>
-          <button class="mini" id="btn-voir-correction" title="La question sera verrouillée et comptera 0">👁 Voir la correction</button>
-          <button class="mini" id="btn-signaler">⚐ Signaler un problème</button>
-        </span>
-      </div>
-      <div id="zone-signal" class="zone-signal" hidden>
-        <textarea id="signal-texte" rows="2" placeholder="Qu'est-ce qui ne va pas ? (énoncé ambigu, réponse fausse, coquille…)"></textarea>
-        <div class="boutons">
-          <button class="mini principal" id="btn-signal-ok">Enregistrer</button>
-          <button class="mini" id="btn-signal-retirer">Retirer le signalement</button>
-        </div>
-      </div>
-      <div id="q-correction" class="q-correction"></div>
-    </article>
-
-    <div class="nav-session">
-      <button id="btn-prec">← Précédente</button>
-      <button id="btn-suiv" class="principal">Suivante →</button>
-    </div>
-    <div class="fin-session">
-      <p id="avert-fin" class="avert" hidden></p>
-      <button id="btn-terminer" class="danger">Terminer et voir la correction</button>
-    </div>
-    <p class="discret aide-clavier">Clavier : <kbd>1</kbd>–<kbd>9</kbd> cocher, <kbd>←</kbd>/<kbd>→</kbd> naviguer.</p>
-  </section>
-
-  <!-- ============ CORRECTION ============ -->
-  <section id="vue-correction" class="vue" hidden>
-    <div class="carte resume">
-      <h2>Correction</h2>
-      <p class="score" id="score"></p>
-      <p id="note-examen" class="note-examen" hidden></p>
-      <p id="avert-consultees" class="avert-consultees" hidden></p>
-      <div id="resume-confiance" class="resume-confiance"></div>
-      <div id="par-chapitre"></div>
-      <div class="boutons">
-        <button id="btn-refaire-erreurs" class="principal">Refaire les questions ratées</button>
-        <button id="btn-refaire-tout">Refaire la même session</button>
-        <button id="btn-accueil">Retour au cours</button>
-      </div>
-      <div class="legende">
-        <span><i class="l-bonne"></i> à cocher</span>
-        <span><i class="l-mauvaise"></i> à ne pas cocher</span>
-        <span><i class="l-bonne c"></i> cochée, juste</span>
-        <span><i class="l-mauvaise c"></i> cochée à tort</span>
-      </div>
-      <label class="case"><input type="checkbox" id="filtre-erreurs"> N'afficher que les erreurs, les réponses devinées, les corrections consultées et les questions « à revoir »</label>
-    </div>
-    <div id="liste-correction"></div>
-  </section>
-
-  <!-- ============ STATISTIQUES ============ -->
-  <section id="vue-stats" class="vue" hidden>
-    <div class="carte">
-      <h2>Statistiques</h2>
-      <label class="champ">Cours <select id="stats-matiere"></select></label>
-      <div id="stats-tuiles" class="tuiles"></div>
-    </div>
-    <div class="carte">
-      <h3>Par QCM et par chapitre</h3>
-      <div class="table-defile"><table class="stats" id="stats-chapitres"></table></div>
-      <p class="discret">« Réussite » = part de bonnes réponses sur toutes tes tentatives. « Maîtrisées » = questions réussies avec assurance plusieurs fois de suite.</p>
-    </div>
-    <div class="carte" id="carte-notions">
-      <h3>Par notion</h3>
-      <div class="table-defile"><table class="stats" id="stats-notions"></table></div>
-      <p class="discret" id="notions-aide"></p>
-    </div>
-    <div class="carte">
-      <h3>Questions les plus ratées</h3>
-      <ol id="stats-ratees" class="liste-ratees"></ol>
-      <button id="btn-reviser-ratees" class="principal">Réviser ces questions</button>
-    </div>
-    <div class="carte" id="carte-historique">
-      <h3>Historique des sessions</h3>
-      <div class="table-defile"><table class="historique"><thead><tr><th>Date</th><th>Cours</th><th>QCM</th><th>Mode</th><th>Score</th></tr></thead><tbody id="historique"></tbody></table></div>
-      <button class="mini" id="btn-effacer-historique">Effacer l'historique</button>
-    </div>
+  <section id="aime">
+    <h2>Ce que j'aime</h2>
+    <dl class="liste">
+      <div><dt>Un livre</dt><dd><span class="trou long">titre, et pourquoi</span></dd></div>
+      <div><dt>Un film</dt><dd><span class="trou long">titre, et pourquoi</span></dd></div>
+      <div><dt>Une musique</dt><dd><span class="trou long">morceau ou artiste</span></dd></div>
+      <div><dt>Un sport</dt><dd><span class="trou long">lequel, depuis quand</span></dd></div>
+      <div><dt>Un endroit</dt><dd><span class="trou long">où, et ce qu'on y fait</span></dd></div>
+    </dl>
   </section>
 </main>
+
+<footer>
+  <p>Pour m'écrire&nbsp;: <span class="trou">adresse e-mail</span></p>
+</footer>
 </body>
 </html>

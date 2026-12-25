@@ -1,4 +1,17 @@
-# Cours — révisions par cours
+# Site personnel et application « Cours »
+
+- `index.html` : la vitrine (résumé, projets, cours, jeux, ce que j'aime). `cv.html` : le CV, imprimable.
+- `cours.html` : l'application de révision, décrite plus bas.
+
+## Remplir la vitrine
+
+Chaque information manquante est une balise `<span class="trou">…</span>` dans `index.html` ou `cv.html` :
+remplacer la balise entière par le texte. Puis lancer `python3 outils/construire.py` et publier (git push).
+
+Le style est dans `site.css`, les polices dans `polices/`, les croquis dans `dessins/`
+(dessinés par `python3 outils/croquis.py`). Le site est public : tout ce qui y est écrit est lisible par tous.
+
+# Application « Cours »
 
 Web app installable (iPhone, Android, ordinateur), qui fonctionne **hors ligne** une fois ouverte.
 
@@ -12,7 +25,7 @@ Les matières de la **bibliothèque** (`banques/`) s'installent toutes seules au
 et se mettent à jour quand de nouvelles versions sont publiées (« Vérifier les mises à jour » dans la carte Bibliothèque).
 La progression est conservée (clé matière::fichier::id).
 
-En local sans serveur, on peut aussi double-cliquer sur `index.html` (pas de bibliothèque automatique ni de hors-ligne : importer les `.json` à la main).
+En local sans serveur, on peut aussi double-cliquer sur `cours.html` (pas de bibliothèque automatique ni de hors-ligne : importer les `.json` à la main).
 
 ## Ajouter une matière à la bibliothèque
 
@@ -31,6 +44,7 @@ Systèmes électroniques et Ingénierie hyperfréquences sont générés par `py
 - **CIP** (`cip/index.html`) : cours à part, avec ses fiches, QCM, démonstrations, cartes, annales et partiel blanc.
 - **PQS** (`pqs/index.html`) : cours à part, avec ses fiches, QCM, calculs à données variables, simulations, ordres de grandeur, formules, méthodes, cartes, annales et examen blanc.
   Ces deux fichiers sont générés ailleurs ; après en avoir remplacé un, relancer `python3 outils/construire.py`.
+  Leurs liens de retour doivent viser `../cours.html` et `../cours.html#reglages`.
 - **Undercover** (`undercover/index.html`) : jeu de soirée à un seul téléphone, sans lien avec les cours.
   Les paires de mots sont dans `undercover/mots.js` ; après une modification, relancer `python3 outils/construire.py`.
 - **Statistiques** (`#stats`) et **Réglages** (`#reglages`) : synchronisation, apparence, cours installés, signalements, sauvegarde, import.
@@ -58,7 +72,7 @@ Clavier pendant la session : `1`–`9` pour cocher, `←` / `→` pour naviguer.
 
 ## Fichiers
 
-- `index.html`, `app.js`, `style.css` — le site.
+- `cours.html`, `app.js`, `style.css` — l'application de révision.
 - `lib/katex/` — rendu des formules LaTeX (KaTeX 0.19.1, licence MIT), inclus pour fonctionner hors ligne.
 - `FORMAT.md` — **spécification du format des fichiers QCM**.
 - `exemples/` — fichiers d'exemple (`exemple_nouveautes.json` montre schémas, réponses numériques, notions, pages de fiche).

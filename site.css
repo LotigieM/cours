@@ -1,0 +1,119 @@
+/* Vitrine : une copie d'élève. Papier Seyès (grands carreaux), marge rouge, titres soulignés à la règle.
+ * De nuit, la copie devient un tableau noir et l'encre devient de la craie.
+ * Tout se règle sur --c, le côté d'un grand carreau : hauteurs de ligne et espacements en sont des multiples. */
+@import url(polices/polices.css);
+
+:root {
+  --c: 32px;
+  --marge: calc(5 * var(--c));
+  --papier: #fdfdfc; --encre: #1c2242; --bleu: #22338c; --rouge: #cf2a45; --crayon: #6a6c7a;
+  --ligne: #d3d0ec; --interligne: #efeef8; --trait-marge: #ee8095;
+  color-scheme: light;
+}
+[data-theme="sombre"] {
+  --papier: #1f2f2a; --encre: #ecefe8; --bleu: #f6f5e6; --rouge: #ff9d9d; --crayon: #a9b8b0;
+  --ligne: #30443d; --interligne: #243630; --trait-marge: #8d5357;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --papier: #1f2f2a; --encre: #ecefe8; --bleu: #f6f5e6; --rouge: #ff9d9d; --crayon: #a9b8b0;
+    --ligne: #30443d; --interligne: #243630; --trait-marge: #8d5357;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--c); }
+body {
+  margin: 0; color: var(--encre); overflow-x: clip;
+  font: 20px/var(--c) "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--marge) - 2px), var(--trait-marge) 0, var(--trait-marge) var(--marge), transparent 0),
+    linear-gradient(var(--ligne) 1px, transparent 0),
+    linear-gradient(90deg, var(--ligne) 1px, transparent 0),
+    linear-gradient(var(--interligne) 1px, transparent 0);
+  background-size: 100% 100%, 100% var(--c), var(--c) 100%, 100% calc(var(--c) / 4);
+  background-position: 0 0, 0 -9px, -1px 0, 0 -9px;
+}
+h1, h2, h3, p, dl, ol, figure { margin: 0; }
+a { color: var(--bleu); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a:hover { color: var(--rouge); }
+:focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; }
+
+.entete, main, footer { padding-left: calc(var(--marge) + var(--c)); padding-right: max(var(--c), env(safe-area-inset-right)); }
+main { max-width: 1280px; }
+.entete { padding-top: var(--c); }
+nav { display: flex; flex-wrap: wrap; column-gap: calc(var(--c) * .875); }
+nav a { padding: 6px 0; margin: -6px 0; }
+nav a:not(:hover) { text-decoration-color: transparent; }
+nav a[aria-current] { text-decoration-color: currentColor; }
+
+h1, h2 { font-family: "Playwrite FR", "Snell Roundhand", cursive; font-weight: 400; color: var(--bleu); }
+h1 { font-size: 34px; line-height: calc(2 * var(--c)); text-wrap: balance; }
+h2 { position: relative; font-size: 25px; line-height: calc(2 * var(--c)); width: fit-content; margin-bottom: var(--c); }
+/* souligné en rouge, à la règle */
+h2::after { content: ""; position: absolute; left: -4px; right: -10px; bottom: 7px; height: 2px; background: var(--rouge); transform: rotate(-.25deg); }
+h3 { font-size: 23px; line-height: var(--c); }
+p { max-width: 34em; }
+p + p, p + .etapes, .etapes + p, p + .liste { margin-top: var(--c); }
+section { padding-top: calc(2 * var(--c)); }
+
+.ouverture { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--c); align-items: center; }
+.ouverture h1 { margin-bottom: var(--c); }
+
+.croquis { max-width: 100%; }
+.croquis div { position: relative; }
+.croquis img, img.croquis { display: block; width: 100%; height: auto; }
+.croquis span { position: absolute; font: 16px/1 "Playwrite FR", cursive; color: var(--bleu); transform: translateY(-50%); }
+figcaption { color: var(--crayon); font-style: italic; margin-top: var(--c); }
+.cote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: calc(2 * var(--c)); align-items: start; }
+
+/* texte à trous : pointillés à remplir, avec l'indice au crayon */
+.trou { color: var(--crayon); font: italic 17px/1 "Alegreya Sans", sans-serif; border-bottom: 2px dotted var(--crayon); padding: 0 .9em 1px; }
+.trou.long { display: inline-block; width: min(100%, 22em); padding-left: .2em; }
+
+.liste > div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 0 var(--c); }
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+.etapes { padding-left: 1.3em; }
+.etapes ::marker { color: var(--rouge); font-weight: 700; }
+.etapes .fait { text-decoration: line-through; text-decoration-color: var(--rouge); }
+.note { color: var(--crayon); font-style: italic; }
+
+button { font: inherit; line-height: 1.2; color: var(--bleu); background: var(--papier); border: 1.5px solid var(--bleu); border-radius: 2px; padding: 9px 14px; cursor: pointer; }
+button:hover { color: var(--rouge); border-color: var(--rouge); }
+.actions { margin-top: var(--c); }
+
+footer { padding-top: calc(3 * var(--c)); padding-bottom: calc(3 * var(--c)); }
+
+/* de nuit, les croquis passent à la craie */
+[data-theme="sombre"] .croquis:is(img), [data-theme="sombre"] .croquis img { filter: brightness(0) invert(.93); }
+@media (prefers-color-scheme: dark) { [data-theme="auto"] .croquis:is(img), [data-theme="auto"] .croquis img { filter: brightness(0) invert(.93); } }
+
+@media (max-width: 1000px) {
+  :root { --marge: calc(2 * var(--c)); }
+  .ouverture { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  :root { --c: 28px; --marge: 22px; }
+  body { font-size: 18px; }
+  .entete, main, footer { padding-left: calc(var(--marge) + 14px); padding-right: 16px; }
+  h1 { font-size: 26px; line-height: calc(2 * var(--c)); }
+  h2 { font-size: 22px; }
+  .cote { grid-template-columns: minmax(0, 1fr); gap: var(--c); }
+  .cote .croquis { max-width: 280px; }
+  .croquis span { font-size: 12px; }
+  .liste > div { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--c); }
+}
+
+@media print {
+  :root, [data-theme] { --papier: #fff; --encre: #000; --bleu: #22338c; --crayon: #555; --marge: 0px; --c: 26px; }
+  body { background: none; font-size: 15px; }
+  .entete, .actions { display: none; }
+  .entete, main, footer { padding-left: 0; padding-right: 0; }
+  section { padding-top: var(--c); break-inside: avoid; }
+  footer { padding: var(--c) 0 0; }
+}

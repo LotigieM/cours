@@ -1,7 +1,7 @@
 /* Cours — révisions par cours et par chapitre.
  * Pages : accueil (mes cours) > page d'un cours > session > correction ; statistiques ; réglages.
  * CIP et PQS sont des pages à part (cip/index.html, pqs/index.html), qui partagent le code de synchronisation.
- * Fonctionne hors ligne : en local (double-clic sur index.html) ou installé comme application
+ * Fonctionne hors ligne : en local (double-clic sur cours.html) ou installé comme application
  * (web app sur iPhone : Safari > Partager > « Sur l'écran d'accueil »). KaTeX est fourni dans lib/.
  * Les matières de la bibliothèque (banques/catalogue.json) s'installent et se mettent à jour seules.
  * Format des fichiers : voir FORMAT.md.
@@ -426,6 +426,9 @@ async function synchroniserBibliotheque(ajouter) {
     : nAjout || nMaj ? `${nAjout ? nAjout + " QCM ajouté(s)" : ""}${nAjout && nMaj ? ", " : ""}${nMaj ? nMaj + " QCM mis à jour" : ""}.`
     : "Tout est à jour.";
   if (!matieres[matiereCourante]) matiereCourante = nomsMatieres()[0] || null;
+  const demande = coursDemande;
+  coursDemande = null;
+  if (matieres[demande] && vueCourante() === "accueil") { ouvrirMatiere(demande); return; }
   rafraichirVue();
 }
 
@@ -464,11 +467,13 @@ function afficherVue(nom) {
 }
 
 /* Affiche la vue correspondant à l'adresse. */
+let coursDemande = null; // cours de la bibliothèque demandé par l'adresse mais pas encore installé (première visite)
 function suivreAdresse() {
   const [vue, nom] = location.hash.slice(1).split("/");
   if (vue === "cours" && nom) {
     const n = decodeURIComponent(nom);
     if (matieres[n]) { matiereCourante = n; afficherCours(); return; }
+    coursDemande = n;
   }
   if (vue === "stats") afficherStats();
   else if (vue === "reglages") afficherReglages();
