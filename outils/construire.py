@@ -34,6 +34,11 @@ for m in json.loads((R / "outils/matieres.json").read_text()):
 
 coquille = ["./", "index.html", "cv.html", "site.css", "site.js", "cours.html", "app.js", "style.css", "manifest.webmanifest", "cip/index.html", "pqs/index.html"]
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "undercover").iterdir() if p.suffix != ".txt")
+page_c = json.loads((R / "c/cours.json").read_text())["page"]  # aussi copiés par c/atelier.py sur l'ordinateur de l'élève
+absents = [f for f in page_c if not (R / f).is_file()]
+if absents:
+    raise SystemExit("c/cours.json, « page » : fichiers introuvables : " + ", ".join(absents))
+coquille += [f for f in page_c if f.startswith("c/")]
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "polices").iterdir())
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "icones").glob("*.png"))
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "lib").rglob("*") if p.is_file() and p.name != "LICENSE")

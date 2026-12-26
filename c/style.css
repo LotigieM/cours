@@ -1,0 +1,101 @@
+/* Cours « Langage C ». Le style général est celui du site (../site.css, variables --fond, --texte, --gris, --lien).
+ * Ici, seulement ce qui est propre au cours : code, figure, tableau, défis, correction.
+ * Latin Modern Mono et Latin Modern Math (GUST e-foundry, licence GUST Font License), réduites aux signes utiles. */
+@font-face { font-family: "Latin Modern Mono"; font-weight: 400; font-display: swap; src: url(lm-mono.woff2) format("woff2"); }
+@font-face { font-family: "Latin Modern Mono"; font-weight: 700; font-display: swap; src: url(lm-mono-gras.woff2) format("woff2"); }
+@font-face { font-family: "Latin Modern Mono"; font-weight: 400; font-style: italic; font-display: swap; src: url(lm-mono-italique.woff2) format("woff2"); }
+/* absents des polices de texte : π → ≈ ≤ ≥ ✓, et une espace insécable pas plus large que les autres */
+@font-face { font-family: "Symboles LM"; font-display: swap; src: url(lm-symboles.woff2) format("woff2"); unicode-range: U+A0, U+3C0, U+2192, U+2248, U+2264-2265, U+2713; }
+
+:root { --filet: #d4d4d4; --vert: #1f7a3a; --rouge: #b3261e; }
+[data-theme="sombre"] { --filet: #3a3a3a; --vert: #4cbb6c; --rouge: #ef6b61; }
+@media (prefers-color-scheme: dark) { [data-theme="auto"] { --filet: #3a3a3a; --vert: #4cbb6c; --rouge: #ef6b61; } }
+
+body { font-family: "Symboles LM", "Latin Modern", "Latin Modern Roman", "Times New Roman", serif; }
+[hidden] { display: none !important; }
+section { scroll-margin-top: -24px; }
+header { padding-top: 64px; }
+nav a { white-space: nowrap; }
+p + p, p + ol, ol + p, p + ul, ul + p { margin-top: 12px; }
+ol { margin: 0; padding-left: 26px; }
+ol li + li { margin-top: 6px; }
+
+/* ---------- code : présentation du paquet listings (mots-clés en gras, commentaires en italique) ---------- */
+code, pre, kbd, .code { font-family: "Latin Modern Mono", ui-monospace, Menlo, monospace; font-size: 1em; }
+:not(pre) > code { white-space: nowrap; }
+pre { margin: 18px 0; padding: 12px 0; border: solid var(--filet); border-width: 1px 0; overflow-x: auto; font-size: 17px; line-height: 1.42; }
+pre + pre { margin-top: -19px; }
+pre i { color: var(--gris); }
+
+/* ---------- figure et tableau ---------- */
+figure { margin: 24px 0; }
+.memoire > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 16px; }
+.memoire svg { width: 190px; height: 112px; overflow: visible; font: 16px "Latin Modern Mono", monospace; fill: none; stroke: var(--texte); stroke-width: 1.2; }
+.memoire text { fill: var(--texte); stroke: none; }
+.memoire .m { text-anchor: middle; }
+.memoire .g { fill: var(--gris); }
+.memoire .f { font-weight: 700; }
+.memoire .t { fill: var(--texte); stroke: none; }
+figcaption { margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; border: solid var(--texte); border-width: 1.5px 0; }
+th { text-align: left; border-bottom: 1px solid var(--texte); }
+th, td { padding: 4px 16px 4px 0; vertical-align: top; }
+thead + tbody tr:first-child td { padding-top: 8px; }
+tbody tr:last-child td { padding-bottom: 8px; }
+
+/* ---------- défis : sommaire à points de conduite ---------- */
+.sommaire { list-style: none; padding: 0; margin-top: 18px; }
+.sommaire a { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; text-decoration: none; }
+.sommaire a::before { content: attr(data-numero); font-weight: 700; min-width: 1.1em; }
+.sommaire a:hover span:first-child { text-decoration: underline; }
+.sommaire a::after { content: ""; order: 1; flex: 1; height: 4px; background: radial-gradient(circle, var(--gris) .8px, transparent 1.2px) 0 0 / 8px 4px repeat-x; }
+.sommaire .statut { order: 2; }
+.reussi { color: var(--vert); }
+.rate { color: var(--rouge); }
+.gris { color: var(--gris); }
+
+.bouton { display: inline-block; font-size: 17px; line-height: 1.5; padding: 7px 14px; border: 1px solid var(--texte); text-decoration: none; }
+.bouton:hover { color: var(--fond); background: var(--texte); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
+.actions + p { margin-top: 14px; }
+.actions label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.actions input { width: 17px; height: 17px; margin: 0; accent-color: var(--lien); }
+/* un téléphone n'a pas Zed */
+@media (hover: none) and (pointer: coarse) { .zed { display: none; } }
+
+/* ---------- correction ---------- */
+.correction { padding-top: 0; margin-top: 40px; border-top: 1.5px solid var(--texte); }
+.verdict { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 20px; margin: 14px 0; }
+.verdict strong { font-size: 23px; }
+.points { list-style: none; padding: 0; }
+.points li { position: relative; padding: 4px 0 4px 28px; }
+.points li::before { content: "✓"; position: absolute; left: 0; color: var(--vert); font-weight: 400; }
+.points li.non::before { content: "×"; color: var(--rouge); font-weight: 700; font-size: 1.3em; line-height: 1.15; }
+.points p { margin: 0; }
+.correction > p:first-child { margin-top: 14px; }
+.message { padding: 6px 0 10px; }
+.message p { margin: 0; }
+.message .lieu { display: flex; gap: 0 18px; align-items: baseline; }
+.message .lieu a { flex: none; font-weight: 700; }
+.message .lieu code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.anglais { font-size: 15px; color: var(--gris); overflow-wrap: anywhere; }
+.images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 24px; margin-top: 18px; }
+.images figure { margin: 0; }
+.images img { display: block; max-width: 100%; height: auto; outline: 1px solid var(--filet); }
+.images figcaption { margin: 0 0 6px; }
+.correction h3 { margin-top: 20px; }
+.correction pre { margin: 6px 0 0; max-height: 300px; overflow: auto; font-size: 16px; }
+.suite { justify-content: space-between; padding-top: 48px; }
+
+#annonce { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 24px; text-align: center; background: var(--fond); border-top: 1.5px solid var(--texte); }
+main { padding-bottom: 80px; }
+
+@media (max-width: 640px) {
+  header { padding-top: 40px; }
+  pre { font-size: 15px; }
+  h1 { font-size: 34px; }
+  nav { font-size: 16px; gap: 0 18px; }
+  table { font-size: 16px; }
+  td, th { padding-right: 10px; }
+  td > code { white-space: normal; }
+}

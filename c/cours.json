@@ -1,0 +1,110 @@
+{
+  "atelier": 1,
+  "page": ["c/index.html", "c/style.css", "c/page.js", "c/cours.json", "c/sphere.png",
+           "c/lm-mono.woff2", "c/lm-mono-gras.woff2", "c/lm-mono-italique.woff2", "c/lm-symboles.woff2",
+           "site.css", "polices/polices.css", "polices/lm-regular.woff2", "polices/lm-bold.woff2", "polices/lm-italic.woff2"],
+  "defis": [
+    {
+      "id": "echange",
+      "numero": 1,
+      "titre": "Échange",
+      "fichier": "1-echange.c",
+      "lecon": ["fonctions", "pointeurs"],
+      "texte": "Écris une fonction qui échange les valeurs de deux variables <code>double</code>. Dans <code>main</code>, donne-leur les valeurs 3 et 7, appelle ta fonction, puis affiche les deux variables.",
+      "reussi": "le programme affiche 7 puis 3.",
+      "verif": [
+        {"type": "source", "motif": "\\bdouble\\s*\\*", "min": 1, "texte": "Une fonction reçoit l'adresse de variables double", "aide": "Une fonction travaille sur des copies. Pour modifier les originaux, donne-lui leurs adresses."},
+        {"type": "nombres", "attendu": [7, 3], "texte": "Les deux derniers nombres affichés sont les bons"}
+      ]
+    },
+    {
+      "id": "stats",
+      "numero": 2,
+      "titre": "Trois résultats d'un coup",
+      "fichier": "2-stats.c",
+      "lecon": ["pointeurs", "tableaux"],
+      "texte": "Écris une seule fonction qui calcule la moyenne, le minimum et le maximum d'un tableau de <code>double</code>. Elle n'affiche rien et n'utilise aucune variable globale. Dans <code>main</code>, appelle-la sur le tableau 3, 1, 4, 1, 5, puis sur le tableau −3, −1, −4, −1, −5. Affiche à chaque fois la moyenne, le minimum et le maximum, dans cet ordre.",
+      "reussi": "tu obtiens 2.8, 1, 5, puis −2.8, −5, −1.",
+      "verif": [
+        {"type": "nombres", "attendu": [2.8, 1, 5, -2.8, -5, -1], "tol": 1e-4, "texte": "Les six derniers nombres affichés sont les bons", "aide": "Vérifie l'ordre, la division entière, et la valeur de départ du minimum et du maximum."}
+      ]
+    },
+    {
+      "id": "damier",
+      "numero": 3,
+      "titre": "Damier",
+      "fichier": "3-damier.c",
+      "lecon": ["image"],
+      "texte": "Écris dans <code>image.ppm</code> un damier noir et blanc de 256 × 256 pixels, avec des cases de 32 pixels. Interdiction d'utiliser <code>if</code> ou <code>? :</code> pour choisir la couleur. Seul le test qui suit <code>fopen</code> a droit à son <code>if</code>.",
+      "reussi": "chaque case est à sa place, soit exactement 32 768 pixels blancs.",
+      "verif": [
+        {"type": "source", "motif": "\\bif\\b", "max": 1, "texte": "Un seul if au plus, celui de fopen"},
+        {"type": "source", "motif": "\\?", "max": 0, "texte": "Aucun choix avec ? :"},
+        {"type": "damier", "taille": 256, "case": 32}
+      ]
+    },
+    {
+      "id": "pi",
+      "numero": 4,
+      "titre": "π au hasard",
+      "fichier": "4-pi.c",
+      "lecon": ["variables", "fonctions"],
+      "texte": "Tire un million de points au hasard dans un carré et compte ceux qui tombent dans le disque inscrit. Déduis-en une valeur de π et affiche-la en dernier. Cherche seul comment obtenir un nombre au hasard entre 0 et 1.",
+      "reussi": "ton résultat est à moins de 0,005 de π. Avec 100 fois plus de points, l'erreur est en moyenne 10 fois plus petite.",
+      "verif": [
+        {"type": "nombres", "attendu": [3.141592653589793], "tol": 0.005, "affiche": "3,1416 à 0,005 près", "texte": "Le dernier nombre affiché est proche de π", "aide": "Vérifie que les coordonnées sont des double qui couvrent tout l'intervalle, et que tu ne divises pas deux entiers."}
+      ]
+    },
+    {
+      "id": "liste",
+      "numero": 5,
+      "titre": "Ton propre list.append",
+      "fichier": "5-liste.c",
+      "lent": "Soit une boucle ne finit jamais, soit tu recopies tout le tableau à chaque ajout.",
+      "lecon": ["struct", "pointeurs", "memoire"],
+      "texte": "Fabrique un tableau qui grandit tout seul, avec trois fonctions : ajouter, lire, libérer. Ajoute-y un par un les entiers de 0 à 999 999, puis relis-les tous et affiche leur somme.",
+      "reussi": "la somme vaut 499 999 500 000, toute la mémoire est rendue, et le programme a réservé de la mémoire moins de 100 fois.",
+      "verif": [
+        {"type": "nombres", "attendu": [499999500000], "texte": "La somme est juste", "aide": "Un int s'arrête un peu après 2 milliards. Il te faut un type plus grand pour la somme."},
+        {"type": "memoire", "max": 100}
+      ]
+    },
+    {
+      "id": "disque",
+      "numero": 6,
+      "titre": "Disque aux bords lisses",
+      "fichier": "6-disque.c",
+      "lecon": ["fonctions", "image"],
+      "texte": "Écris dans <code>image.ppm</code> un disque blanc de rayon 100 au centre d'une image noire de 256 × 256 pixels. Le bord ne doit pas être en escalier : un pixel couvert à moitié par le disque est gris moyen.",
+      "reussi": "la somme des pixels, comptés de 0 (noir) à 1 (blanc), donne l'aire du disque : π × 100² ≈ 31 416.",
+      "verif": [
+        {"type": "disque", "taille": 256, "rayon": 100}
+      ]
+    },
+    {
+      "id": "mandelbrot",
+      "numero": 7,
+      "titre": "Mandelbrot",
+      "fichier": "7-mandelbrot.c",
+      "lecon": ["fonctions", "image"],
+      "texte": "Écris dans <code>image.ppm</code> une image de 600 × 400 pixels. Chaque pixel représente un nombre complexe <i>c</i> = <i>x</i> + <i>iy</i>, avec <i>x</i> de −2 à 1 et <i>y</i> de −1 à 1. Pars de <i>z</i> = 0 et répète <i>z</i> → <i>z</i>² + <i>c</i>, au plus 100 fois. Si |<i>z</i>| ne dépasse jamais 2, le pixel appartient à l'ensemble : donne à tous ces pixels une même couleur, que les autres n'ont pas. Le reste est libre.",
+      "reussi": "l'ensemble compte environ 61 900 pixels.",
+      "verif": [
+        {"type": "mandelbrot", "largeur": 600, "hauteur": 400, "dedans": 61900, "tol": 1000}
+      ]
+    },
+    {
+      "id": "sphere",
+      "numero": 8,
+      "titre": "La sphère",
+      "fichier": "8-sphere.c",
+      "lecon": ["struct", "image"],
+      "image": "sphere.png",
+      "texte": "L'œil est à l'origine. Il regarde vers −<i>z</i>, l'axe <i>x</i> va vers la droite, l'axe <i>y</i> monte, et le champ vertical est de 60°. Dans une image de 640 × 360 pixels, trouve quels pixels voient une sphère de rayon 1 centrée en (0, 0, −3). Colore chacun d'eux d'après la normale unitaire <i>n</i> au point touché : rouge, vert et bleu valent 255 × (<i>n</i> + 1) / 2, composante par composante. Le fond est libre.",
+      "reussi": "la sphère est ronde, large de 220 pixels, et chaque pixel a la couleur de l'image à obtenir, à 2 près.",
+      "verif": [
+        {"type": "sphere", "largeur": 640, "hauteur": 360, "fov": 60, "centre": [0, 0, -3], "rayon": 1}
+      ]
+    }
+  ]
+}

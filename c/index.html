@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langage C</title>
+<meta name="description" content="Leçon courte de langage C pour qui connaît Python, puis huit défis de programmation corrigés à chaque enregistrement.">
+<link rel="icon" type="image/png" href="../icones/icone-192.png">
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("qcm.theme")) || "auto"; } catch (e) {}</script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<nav aria-label="Rubriques">
+  <a href="../cours.html" id="retour">‹ Mes cours</a>
+  <a href="#/">Leçon</a>
+  <a href="#memo">Mémo</a>
+  <a href="#defis">Défis</a>
+  <a href="#/zed">Zed</a>
+</nav>
+
+<main>
+<!-- ============ LEÇON ============ -->
+<article id="lecon">
+  <header>
+    <h1>Langage C</h1>
+    <p>Leçon 1. L’essentiel, quand on connaît Python</p>
+  </header>
+
+  <div class="resume">
+    <p><strong>Résumé.</strong> Huit gestes avec leur syntaxe et leur piège principal, puis huit défis à résoudre seul, jusqu’au calcul d’une sphère en 3D. Les exemples sans <code>main</code> se placent dans <code>main</code>, après <code>#include &lt;stdio.h&gt;</code>.</p>
+  </div>
+
+  <section id="compiler">
+    <h2>Compiler et lancer</h2>
+    <p>Avant de tourner, un programme C est traduit en entier par un compilateur, qui produit un exécutable. L’exécution commence dans la fonction <code>main</code>. Chaque instruction finit par un point-virgule, et les accolades remplacent l’indentation.</p>
+<pre class="c"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Bonjour\n");
+    return 0;   /* 0 : tout s'est bien passé */
+}</code></pre>
+<pre><code>cc -std=c11 -g -Wall -Wextra -fsanitize=address,undefined \
+   essai.c -o essai -lm
+./essai</code></pre>
+    <p><strong>À retenir.</strong> <code>-Wall -Wextra</code> signale les lignes douteuses, <code>-fsanitize</code> arrête le programme à la première lecture hors d’un tableau et donne la ligne, et <code>-lm</code> ajoute les fonctions mathématiques. Corrige toujours la première erreur affichée : les suivantes en découlent souvent.</p>
+    <p><strong>Piège.</strong> Si même ce programme reste bloqué sans rien afficher, tes outils de compilation sont trop anciens pour ton macOS. C’est un <a href="https://developer.apple.com/documentation/xcode-release-notes/xcode-26_4-release-notes">problème connu d’Apple</a> depuis macOS 26.4. Mets-les à jour dans Réglages Système, Général, Mise à jour de logiciels.</p>
+  </section>
+
+  <section id="variables">
+    <h2>Variables et affichage</h2>
+    <p>Chaque variable a un type, fixé à la déclaration : surtout <code>int</code> pour les entiers et <code>double</code> pour les réels. Dans <code>printf</code>, les repères sont remplacés par les valeurs, dans l’ordre : <code>%d</code> pour un <code>int</code>, <code>%g</code> ou <code>%.2f</code> pour un <code>double</code>, <code>%s</code> pour un texte. <code>\n</code> va à la ligne.</p>
+<pre class="c"><code>int n = 3;                          /* entier, jusqu'à 2 147 483 647 */
+double x = 0.5;
+const double PI = 3.14159265;       /* ne change plus */
+
+n += 2;                             /* n vaut 5 ; n++ ajoute 1 */
+printf("%d %g %.2f\n", n, x, PI);   /* 5 0.5 3.14 */
+printf("%d\n", 7 / 2);              /* 3 */
+printf("%g\n", (double)7 / 2);      /* 3.5 */</code></pre>
+    <p><strong>Piège.</strong> Entre deux entiers, <code>/</code> donne le quotient entier. Convertis d’abord l’un des deux avec <code>(double)</code>.</p>
+  </section>
+
+  <section id="fonctions">
+    <h2>Boucles, conditions, fonctions</h2>
+    <p>La boucle <code>for</code> réunit le départ, la condition pour continuer et le pas. <code>while</code>, <code>break</code> et <code>continue</code> marchent comme en Python. <code>&amp;&amp;</code> veut dire et, <code>||</code> ou, <code>!</code> non. Une fonction annonce le type de son résultat et celui de chaque argument, <code>void</code> quand il n’y en a pas.</p>
+<pre class="c"><code>double carre(double x) {
+    return x * x;
+}
+
+int main(void) {
+    for (int i = 0; i &lt; 5; i++) {
+        if (i % 2 == 0 &amp;&amp; i != 0)
+            printf("%d est pair\n", i);
+        else
+            printf("%g\n", carre(i));
+    }
+    return 0;
+}</code></pre>
+    <p><strong>Piège.</strong> Une fonction doit être écrite avant celle qui l’appelle. Et <code>**</code> n’existe pas : écris <code>x * x</code>. Pour <code>sqrt</code>, <code>sin</code> ou <code>fabs</code>, ajoute <code>#include &lt;math.h&gt;</code> en haut du fichier.</p>
+  </section>
+
+  <section id="struct">
+    <h2>Regrouper avec struct</h2>
+    <p>Une <code>struct</code> range plusieurs valeurs sous un seul nom, comme une classe sans méthodes. Les vecteurs, les rayons et les sphères du moteur 3D seront des <code>struct</code>.</p>
+<pre class="c"><code>typedef struct { double x, y, z; } Vec3;
+
+Vec3 add(Vec3 a, Vec3 b) {
+    return (Vec3){a.x + b.x, a.y + b.y, a.z + b.z};
+}
+
+int main(void) {
+    Vec3 u = {1, 2, 3};
+    Vec3 v = u;                    /* une vraie copie */
+    v.x = 10;                      /* u.x vaut toujours 1 */
+    printf("%g\n", add(u, v).x);   /* 11 */
+    return 0;
+}</code></pre>
+    <p><strong>Piège.</strong> Les opérateurs ne s’appliquent pas aux <code>struct</code> : <code>u + v</code> ne compile pas, d’où la fonction <code>add</code>. Et <code>v = u</code> copie tout le contenu, alors qu’en Python les deux noms désigneraient le même objet.</p>
+  </section>
+
+  <section id="pointeurs">
+    <h2>Pointeurs</h2>
+    <p>Une fonction reçoit des copies de ses arguments. Pour qu’elle modifie l’original, donne-lui son adresse. <code>&amp;x</code> se lit « adresse de x ». Si <code>p</code> contient cette adresse, <code>*p</code> désigne la case <code>x</code> elle-même.</p>
+    <figure class="memoire">
+      <div>
+        <svg viewBox="0 0 190 112" role="img" aria-label="Après double x = 3 : la case x contient 3, à l’adresse 0x1000."><text x="0" y="14">double x = 3;</text><text x="112" y="46">x</text><rect x="112" y="53" width="77" height="32"/><text x="150" y="75" class="m">3</text><text x="150" y="104" class="m g">0x1000</text></svg>
+        <svg viewBox="0 0 190 112" role="img" aria-label="Après double *p = &amp;x : la case p contient l’adresse 0x1000 et désigne la case x."><text x="0" y="14">double *p = &amp;x;</text><text x="0" y="46">p</text><rect x="0" y="53" width="68" height="32"/><text x="34" y="75" class="m">0x1000</text><path d="M68 69h36"/><path d="M111 69l-10-4.5v9z" class="t"/><text x="112" y="46">x</text><rect x="112" y="53" width="77" height="32"/><text x="150" y="75" class="m">3</text><text x="150" y="104" class="m g">0x1000</text></svg>
+        <svg viewBox="0 0 190 112" role="img" aria-label="Après *p = 7 : p contient toujours l’adresse 0x1000, et la case x contient 7."><text x="0" y="14">*p = 7;</text><text x="0" y="46">p</text><rect x="0" y="53" width="68" height="32"/><text x="34" y="75" class="m">0x1000</text><path d="M68 69h36"/><path d="M111 69l-10-4.5v9z" class="t"/><text x="112" y="46">x</text><rect x="112" y="53" width="77" height="32"/><text x="150" y="75" class="m f">7</text><text x="150" y="104" class="m g">0x1000</text></svg>
+      </div>
+      <figcaption><strong>Figure 1.</strong> Écrire dans <code>*p</code> change <code>x</code>, sans jamais écrire son nom.</figcaption>
+    </figure>
+<pre class="c"><code>void doubler(double *p) {
+    *p = 2 * *p;   /* agit sur l'original */
+}
+
+void avancer(Vec3 *v) {
+    v-&gt;x += 1;     /* raccourci de (*v).x */
+}
+
+int main(void) {
+    double a = 4;
+    Vec3 u = {0, 0, 0};
+    doubler(&amp;a);   /* a vaut 8 */
+    avancer(&amp;u);   /* u.x vaut 1 */
+    printf("%g %g\n", a, u.x);
+    return 0;
+}</code></pre>
+    <p><strong>Piège.</strong> Ne renvoie jamais l’adresse d’une variable locale : elle disparaît à la fin de la fonction. Un pointeur qui ne désigne rien vaut <code>NULL</code> : lire <code>*p</code> arrête alors le programme.</p>
+  </section>
+
+  <section id="tableaux">
+    <h2>Tableaux</h2>
+    <p>Les cases d’un tableau se suivent en mémoire, à partir de l’indice 0. Passé à une fonction, un tableau se réduit à l’adresse de sa première case. Il faut donc toujours donner sa taille à part.</p>
+<pre class="c"><code>double somme(const double *t, int n) {
+    double s = 0;
+    for (int i = 0; i &lt; n; i++)
+        s += t[i];
+    return s;
+}
+
+int main(void) {
+    double t[4] = {1, 2, 3, 4};
+    printf("%g\n", somme(t, 4));   /* 10 */
+    return 0;
+}</code></pre>
+    <p><strong>Piège.</strong> Rien n’empêche de lire <code>t[4]</code>, qui est hors du tableau. Sans <code>-fsanitize</code>, le programme peut continuer avec une valeur quelconque.</p>
+  </section>
+
+  <section id="memoire">
+    <h2>Réserver de la mémoire</h2>
+    <p>Quand la taille n’est connue qu’à l’exécution, <code>malloc</code> réserve des octets et <code>free</code> les rend. <code>realloc</code> change la taille d’un bloc, quitte à le déplacer en recopiant son contenu. Ces fonctions demandent <code>#include &lt;stdlib.h&gt;</code>.</p>
+<pre class="c"><code>int n = 1000;
+double *t = malloc(n * sizeof *t);
+if (t == NULL) return 1;   /* plus de mémoire */
+
+for (int i = 0; i &lt; n; i++)
+    t[i] = 0.5 * i;
+
+double *plus = realloc(t, 2 * n * sizeof *t);
+if (plus == NULL) { free(t); return 1; }
+t = plus;                  /* 2000 cases, dont 1000 remplies */
+
+free(t);                   /* une seule fois, à la fin */</code></pre>
+    <p><strong>Piège.</strong> <code>malloc</code> compte en octets, d’où le <code>sizeof</code>, et ne met pas les cases à zéro. Après <code>free</code>, <code>t</code> ne doit plus servir.</p>
+  </section>
+
+  <section id="image">
+    <h2>Écrire une image</h2>
+    <p>Le format PPM est le plus simple : un court en-tête, puis trois octets de 0 à 255 par pixel, pour le rouge, le vert et le bleu. Les lignes se suivent en partant du haut. Sur Mac, <code>open image.ppm</code> affiche le résultat.</p>
+<pre class="c"><code>int w = 200, h = 100;
+FILE *f = fopen("image.ppm", "wb");
+if (f == NULL) return 1;
+
+fprintf(f, "P6\n%d %d\n255\n", w, h);
+for (int j = 0; j &lt; h; j++)         /* j : ligne, 0 en haut */
+    for (int i = 0; i &lt; w; i++) {   /* i : colonne, 0 à gauche */
+        fputc(255, f);              /* rouge */
+        fputc(120, f);              /* vert */
+        fputc(0, f);                /* bleu */
+    }
+fclose(f);</code></pre>
+    <p><strong>Piège.</strong> Un <code>fputc</code> de trop ou de moins décale toutes les couleurs qui suivent.</p>
+  </section>
+
+  <section id="memo">
+    <h2>Aide-mémoire</h2>
+    <table>
+      <thead><tr><th scope="col">Python</th><th scope="col">C</th></tr></thead>
+      <tbody>
+        <tr><td><code>x = 0.5</code></td><td><code>double x = 0.5;</code></td></tr>
+        <tr><td><code>a / b</code></td><td><code>(double)a / b</code></td></tr>
+        <tr><td><code>x ** 2</code></td><td><code>x * x</code></td></tr>
+        <tr><td><code>and or not</code></td><td><code>&amp;&amp; || !</code></td></tr>
+        <tr><td><code>elif</code></td><td><code>else if</code></td></tr>
+        <tr><td><code>a if test else b</code></td><td><code>test ? a : b</code></td></tr>
+        <tr><td><code>for i in range(n):</code></td><td><code>for (int i = 0; i &lt; n; i++)</code></td></tr>
+        <tr><td><code>def f(x):</code></td><td><code>double f(double x) { }</code></td></tr>
+        <tr><td><code>print(f"{x:.2f}")</code></td><td><code>printf("%.2f\n", x);</code></td></tr>
+        <tr><td><code>t = [0.0] * n</code></td><td><code>double *t = calloc(n, sizeof *t);</code></td></tr>
+        <tr><td><code>len(t)</code></td><td>à garder dans une variable</td></tr>
+        <tr><td><code>None</code></td><td><code>NULL</code></td></tr>
+        <tr><td><code>abs(x)</code></td><td><code>fabs(x)</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="defis">
+    <h2>Défis</h2>
+    <p>Les solutions ne sont pas données. Chaque défi fixe un résultat précis, que tu peux vérifier seul ou <a href="#/zed">faire vérifier à chaque enregistrement dans Zed</a>.</p>
+    <ol id="liste" class="sommaire"></ol>
+    <noscript><p>Les défis ont besoin de JavaScript pour s’afficher.</p></noscript>
+  </section>
+</article>
+
+<!-- ============ UN DÉFI (rempli par page.js) ============ -->
+<article id="defi" hidden></article>
+
+<!-- ============ ZED ============ -->
+<article id="zed" hidden>
+  <header>
+    <h1>Relier Zed à la page</h1>
+  </header>
+  <div class="resume">
+    <p><strong>Principe.</strong> Un petit programme en Python, l’atelier, tourne sur ton ordinateur. Il compile et teste un défi chaque fois que tu l’enregistres, puis cette page affiche la correction. Tes fichiers ne sont envoyés nulle part.</p>
+    <p id="lien-etat"></p>
+  </div>
+  <section>
+    <h2>Installer, une seule fois</h2>
+    <p>Dans le dossier de ton choix, par exemple <code>moteur-3d</code>, tape ces deux lignes dans le terminal :</p>
+<pre><code>curl -O https://lotigiem.github.io/cours/c/atelier.py
+python3 atelier.py</code></pre>
+    <p>L’atelier prépare un fichier par défi dans <code>defis</code>, avec l’énoncé en commentaire, puis ouvre la page reliée dans ton navigateur. Il ne remplace jamais un fichier qui existe déjà. S’il ne trouve pas de compilateur, tape <code>xcode-select --install</code> sur Mac.</p>
+    <p>Il ajoute aussi au dossier les tâches de Zed et un réglage qui coupe, dans ce dossier seulement, les suggestions de l’IA pour le C.</p>
+  </section>
+  <section>
+    <h2>Au quotidien</h2>
+    <ol>
+      <li>Ouvre le dossier dans Zed. Si « Restricted Mode » apparaît en haut de la fenêtre, clique dessus et fais confiance au dossier : sans cela, Zed ignore ses tâches.</li>
+      <li>Tape <kbd>⌘⇧P</kbd>, choisis <code>task: spawn</code>, puis « Atelier : démarrer ». La page s’ouvre, reliée à tes fichiers.</li>
+      <li>Dans un défi, « Ouvrir dans Zed » ouvre son fichier. Écris ton programme, puis enregistre avec <kbd>⌘S</kbd> : la correction arrive sur la page. Clique sur une ligne en erreur pour y aller dans Zed.</li>
+    </ol>
+    <p>Deux autres tâches partent du fichier ouvert dans Zed : « voir l’énoncé de ce défi » ramène à cette page, et « tester ce défi dans le terminal » donne la même correction sans navigateur.</p>
+  </section>
+</article>
+</main>
+<p id="annonce" role="status" hidden></p>
+</body>
+</html>

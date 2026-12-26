@@ -44,11 +44,28 @@ Systèmes électroniques et Ingénierie hyperfréquences sont générés par `py
 - **PQS** (`pqs/index.html`) : cours à part, avec ses fiches, QCM, calculs à données variables, simulations, ordres de grandeur, formules, méthodes, cartes, annales et examen blanc.
   Ces deux fichiers sont générés ailleurs ; après en avoir remplacé un, relancer `python3 outils/construire.py`.
   Leurs liens de retour doivent viser `../cours.html` et `../cours.html#reglages`.
+- **Langage C** (`c/index.html`) : une leçon courte, puis des défis à programmer. Voir plus bas.
 - **Undercover** (`undercover/index.html`) : jeu de soirée à un seul téléphone, sans lien avec les cours.
   Les paires de mots sont dans `undercover/mots.js` ; après une modification, relancer `python3 outils/construire.py`.
 - **Statistiques** (`#stats`) et **Réglages** (`#reglages`) : synchronisation, apparence, cours installés, signalements, sauvegarde, import.
 
 Les clés de stockage gardent leur ancien préfixe `qcm.` pour ne pas perdre la progression existante.
+
+## Langage C et son atelier
+
+La leçon est dans `c/index.html`, les défis dans `c/cours.json` : énoncé, critère de réussite, et vérifications (`verif`) à faire
+sur le programme de l'élève. La page reprend le style de la vitrine (`site.css`), avec quelques ajouts dans `c/style.css`.
+
+`c/atelier.py` relie la page à Zed. Lancé dans un dossier de l'ordinateur (`python3 atelier.py`), il y prépare un fichier par
+défi, puis compile, lance et vérifie un défi à chaque enregistrement. Il sert la même page sur `http://localhost:8642/c/`, avec
+la correction en direct et les boutons « Ouvrir dans Zed ». Rien n'est envoyé sur Internet. En revenant à « Mes cours » depuis
+cette page, la progression et l'emplacement du dossier sont transmis au site ouvert dans le même navigateur.
+
+- Ajouter un défi : une entrée dans `defis` de `c/cours.json`. Les vérifications disponibles sont les fonctions `verif_…` de
+  `c/atelier.py` ; pour en créer une nouvelle, augmenter `VERSION` dans ce fichier et `atelier` dans `c/cours.json`.
+- `page`, dans `c/cours.json`, liste les fichiers que l'atelier copie pour marcher sans réseau. `outils/construire.py` vérifie
+  qu'ils existent.
+- Essayer une modification avant de la publier : `ATELIER_SITE=<dossier du site> python3 atelier.py`.
 
 ## Utilisation
 
@@ -89,7 +106,7 @@ sur les autres, entrer ce code (16 caractères). La progression, l'historique, l
 les QCM importés à la main et le QCM en cours se synchronisent alors tout seuls (au lancement, au retour au
 premier plan, toutes les 20 s et après chaque réponse). Tout reste utilisable hors ligne.
 
-CIP et PQS utilisent le même code, avec chacun leur document : `qcm-sync/<code>-CIP` et `qcm-sync/<code>-PQS`.
+CIP, PQS et Langage C utilisent le même code, avec chacun leur document : `qcm-sync/<code>-CIP`, `qcm-sync/<code>-PQS` et `qcm-sync/<code>-C`.
 
 Stockage : un document Firebase Firestore `qcm-sync/<code>` (projet défini par `SYNC_PROJET` dans app.js).
 Règles de sécurité Firestore à utiliser :
