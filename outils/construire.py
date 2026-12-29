@@ -34,6 +34,7 @@ for m in json.loads((R / "outils/matieres.json").read_text()):
 
 coquille = ["./", "index.html", "cv.html", "site.css", "site.js", "cours.html", "app.js", "style.css", "manifest.webmanifest", "cip/index.html", "pqs/index.html"]
 coquille += sorted(p.relative_to(R).as_posix() for p in (R / "undercover").iterdir() if p.suffix != ".txt")
+coquille += sorted(p.relative_to(R).as_posix() for p in (R / "b").iterdir())
 page_c = json.loads((R / "c/cours.json").read_text())["page"]  # aussi copiés par c/atelier.py sur l'ordinateur de l'élève
 absents = [f for f in page_c if not (R / f).is_file()]
 if absents:
