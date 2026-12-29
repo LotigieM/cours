@@ -20,15 +20,23 @@ header strong { display: block; font-size: 4.6rem; font-weight: 800; line-height
 .bande.s { --fond: var(--s); --jus: #e4f553; }
 .bande.c { --fond: var(--c); --jus: #b80f4a; }
 .bande h2 { position: absolute; top: .65rem; left: 1.1rem; font-size: 1.2rem; font-weight: 750; letter-spacing: -.03em; line-height: 1.2; pointer-events: none; }
+.place { position: relative; min-width: 0; display: grid; }
 .case { position: relative; min-width: 0; border: 0; background: none; color: inherit; text-align: left; display: flex; align-items: flex-end; gap: .7rem; padding: 2.5rem .8rem .9rem 1.1rem; }
-.case + .case { border-left: 3px solid var(--prune); }
+.place + .place { border-left: 3px solid var(--prune); }
 .case:active { background: #ffffff38; }
 .case svg { flex: none; height: 6.2rem; width: 5.2rem; overflow: visible; transform-origin: 50% 100%; }
 .chiffres { flex: 1; min-width: 0; align-self: flex-end; display: flex; flex-direction: column; }
 .nombre { font-size: 3.7rem; font-weight: 800; line-height: .85; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
 .nombre.long { font-size: 2.5rem; }
+.nombre.tres-long { font-size: 1.9rem; }
 .soir { font-size: .88rem; font-weight: 600; line-height: 1.15; min-height: 2.3em; padding-top: .3rem; }
 .signe { position: absolute; top: .6rem; right: .7rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--prune); color: var(--fond); font-size: 1.4rem; font-weight: 700; line-height: 1.75rem; text-align: center; }
+
+/* demi-bière : petit rond clair à côté du +, zone de toucher plus large que le dessin */
+.demi { position: absolute; top: 0; right: 2.75rem; width: 2.7rem; height: 3.1rem; padding: .6rem 0 0; border: 0; background: none; display: flex; justify-content: center; }
+.demi span { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 3px solid var(--prune); color: var(--prune); font-size: 1.1rem; font-weight: 750; line-height: 1.55rem; }
+.demi:active span { background: var(--creme); }
+.nombre small, header small { font-size: .55em; letter-spacing: 0; margin-left: .08em; }
 
 .trait { fill: none; stroke: var(--prune); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 .fond { fill: #ffffff59; }
@@ -40,6 +48,13 @@ header strong { display: block; font-size: 4.6rem; font-weight: 800; line-height
 @keyframes pose { 0% { transform: none; } 35% { transform: scale(1.1, .9) rotate(-4deg); } 70% { transform: scale(.97, 1.04) rotate(2deg); } 100% { transform: none; } }
 @keyframes vague { from { transform: translateX(42px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .verse, .verse .liquide path { animation: none; } .liquide { transition: none; } }
+
+@media (max-width: 370px) {
+  .case { gap: .4rem; padding-left: .8rem; padding-right: .4rem; }
+  .bande h2 { left: .8rem; }
+  .case svg { height: 5rem; width: 4.2rem; }
+  .nombre { font-size: 2.7rem; } .nombre.long { font-size: 2.1rem; } .nombre.tres-long { font-size: 1.6rem; }
+}
 
 .etat { padding: 1rem 1.1rem 0; color: var(--rose); font-size: .95rem; }
 .histoire { padding: 1.4rem 1.1rem 0; }
@@ -59,7 +74,7 @@ header strong { display: block; font-size: 4.6rem; font-weight: 800; line-height
 #annonce .lien { color: var(--prune); font-weight: 700; }
 
 :focus-visible { outline: 3px solid var(--creme); outline-offset: 3px; }
-.case:focus-visible { outline-color: var(--prune); outline-offset: -6px; }
+.case:focus-visible, .demi:focus-visible { outline-color: var(--prune); outline-offset: -6px; }
 .accueil { padding: calc(env(safe-area-inset-top) + 3rem) 1.1rem; font-size: 1.2rem; }
 form { display: grid; gap: .8rem; padding-top: 1.2rem; }
 input { font: inherit; width: 100%; padding: .9rem 1rem; border: 0; border-radius: 1rem; background: var(--creme); color: var(--prune); }

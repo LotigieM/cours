@@ -3,7 +3,7 @@
  * Qui a ce lien peut lire et modifier le compteur ; sans lui, la page n'affiche rien.
  *
  * Données : document Firestore qcm-sync/<CODE>-B (même projet et mêmes règles que la synchronisation des cours),
- * champ « b » = { p0b_xxx: date, p1s_xxx: date… }, une entrée par verre (personne 0 ou 1, puis b, s ou c). On n'écrit que les entrées modifiées :
+ * champ « b » = { p0b_xxx: date, p1s_xxx: date… }, une entrée par verre (personne 0 ou 1, puis b, s, c, ou d pour une demi-bière). On n'écrit que les entrées modifiées :
  * deux ajouts simultanés ne s'écrasent pas, et un envoi répété après une coupure ne compte pas double. */
 "use strict";
 (() => {
@@ -45,6 +45,14 @@ const VERRES = {
   c: { un: "Un cocktail", nom: "cocktail", titre: "Cocktails", bas: 62, haut: 22,
     contour: "M6 16H78L42 62Z", plus: '<path class="trait" d="M42 62V96M24 96H60M50 34L66 2"/><circle class="olive" cx="52" cy="29" r="6.5"/>' },
 };
+// ce qu'on peut ajouter : la demi-bière (d) compte pour 0,5 dans les bières
+const AJOUTS = { ...VERRES, d: { un: "Une demi-bière", nom: "demi-bière" } };
+const bande = (sorte) => (sorte === "d" ? "b" : sorte);
+const somme = (liste) => liste.reduce((n, x) => n + (x.sorte === "d" ? .5 : 1), 0);
+const enTexte = (n) => (n % 1 ? `${Math.floor(n) || ""}½` : String(n));
+function ecrireNombre(e, n) {
+  e.replaceChildren(...(n % 1 ? [Math.floor(n) ? String(Math.floor(n)) : "", el("small", {}, "½")] : [String(n)]));
+}
 
 /* ---------- données ---------- */
 const CLE = "compteur." + code;
@@ -61,7 +69,7 @@ function ajouter(qui, sorte) {
   const id = `p${qui}${sorte}_${t.toString(36)}${alea}`;
   attente[id] = t;
   garder(); afficher(); synchroniser();
-  dire(`${VERRES[sorte].un} de plus pour ${noms[qui]}`, id);
+  dire(`${AJOUTS[sorte].un} de plus pour ${noms[qui]}`, id);
 }
 function retirer(id) {
   attente[id] = null; // même si l'ajout semble encore en attente : il est peut-être déjà arrivé
@@ -88,7 +96,7 @@ async function synchroniser() {
     const recu = r.ok ? (await r.json()).fields?.b?.mapValue?.fields || {} : {};
     const avant = JSON.stringify(verres());
     serveur = {};
-    for (const [id, v] of Object.entries(recu)) if (/^p[01][bsc]_\w+$/.test(id) && +v.integerValue > 0) serveur[id] = +v.integerValue;
+    for (const [id, v] of Object.entries(recu)) if (/^p[01][bscd]_\w+$/.test(id) && +v.integerValue > 0) serveur[id] = +v.integerValue;
     for (const [id, t] of envoi) if (attente[id] === t) delete attente[id];
     garder();
     etat = "Synchronisé";
@@ -124,12 +132,15 @@ function verre(sorte, qui) {
 const bandes = Object.entries(VERRES).map(([sorte, v]) => el("section", { class: "bande " + sorte, "aria-label": v.titre }, el("h2", {}, v.titre),
   ...noms.map((nom, qui) => {
     const n = el("span", { class: "nombre" }), soir = el("span", { class: "soir" }), svg = verre(sorte, qui);
-    const bouton = el("button", { class: "case", onclick: () => {
-      ajouter(qui, sorte);
+    const verser = (quoi) => {
+      ajouter(qui, quoi);
       svg.classList.remove("verse"); void svg.getBoundingClientRect(); svg.classList.add("verse");
-    } }, svg, el("span", { class: "chiffres" }, n, soir), el("span", { class: "signe", "aria-hidden": "true" }, "+"));
+    };
+    const bouton = el("button", { class: "case", onclick: () => verser(sorte) }, svg, el("span", { class: "chiffres" }, n, soir), el("span", { class: "signe", "aria-hidden": "true" }, "+"));
     cases.push({ sorte, qui, v, n, soir, bouton, liquide: svg.querySelector(".liquide") });
-    return bouton;
+    const place = el("div", { class: "place" }, bouton);
+    if (sorte === "b") place.append(el("button", { class: "demi", "aria-label": `Ajouter une demi-bière pour ${nom}`, onclick: () => verser("d") }, el("span", {}, "½")));
+    return place;
   })));
 const histoire = el("section", { class: "histoire" });
 page.append(el("div", { class: "affiche" },
@@ -138,21 +149,22 @@ page.append(el("div", { class: "affiche" },
 function afficher() {
   const tout = verres();
   jourAffiche = soiree(Date.now());
-  totaux.forEach((e, qui) => { e.textContent = tout.filter((x) => x.qui === qui).length; });
+  totaux.forEach((e, qui) => { ecrireNombre(e, somme(tout.filter((x) => x.qui === qui))); });
   for (const c of cases) {
-    const siens = tout.filter((x) => x.qui === c.qui && x.sorte === c.sorte), ce = siens.filter((x) => soiree(x.t) === jourAffiche).length;
-    c.n.textContent = siens.length;
-    c.n.classList.toggle("long", siens.length > 99);
-    c.soir.textContent = ce ? `${ce} ce soir` : "";
-    c.bouton.setAttribute("aria-label", `Ajouter ${c.v.un.toLowerCase()} pour ${noms[c.qui]}. Total : ${siens.length}, ce soir : ${ce}`);
+    const siens = tout.filter((x) => x.qui === c.qui && bande(x.sorte) === c.sorte), total = somme(siens), ce = somme(siens.filter((x) => soiree(x.t) === jourAffiche));
+    ecrireNombre(c.n, total);
+    c.n.classList.toggle("long", enTexte(total).length > 2);
+    c.n.classList.toggle("tres-long", enTexte(total).length > 3);
+    c.soir.textContent = ce ? `${enTexte(ce)} ce soir` : "";
+    c.bouton.setAttribute("aria-label", `Ajouter ${c.v.un.toLowerCase()} pour ${noms[c.qui]}. Total : ${enTexte(total)}, ce soir : ${enTexte(ce)}`);
     // le verre monte à chaque ajout de la soirée, sans jamais déborder
     c.liquide.style.transform = `translateY(${ce ? c.v.bas - (c.v.bas - c.v.haut) * (1 - .55 ** ce) : 112}px)`;
   }
   const quand = (t) => new Date(t).toLocaleString("fr-FR", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   histoire.replaceChildren();
   if (tout.length) histoire.append(el("h2", {}, "Derniers verres"), el("ul", {}, ...tout.slice(0, toutes ? undefined : 6).map((x) =>
-    el("li", {}, el("span", { class: "point " + x.sorte }), el("div", {}, el("strong", {}, `${noms[x.qui]}, ${VERRES[x.sorte].nom}`), el("span", {}, quand(x.t))),
-      el("button", { class: "lien", "aria-label": `Retirer : ${VERRES[x.sorte].nom} de ${noms[x.qui]}, ${quand(x.t)}`, onclick: () => retirer(x.id) }, "Retirer")))));
+    el("li", {}, el("span", { class: "point " + bande(x.sorte) }), el("div", {}, el("strong", {}, `${noms[x.qui]}, ${AJOUTS[x.sorte].nom}`), el("span", {}, quand(x.t))),
+      el("button", { class: "lien", "aria-label": `Retirer : ${AJOUTS[x.sorte].nom} de ${noms[x.qui]}, ${quand(x.t)}`, onclick: () => retirer(x.id) }, "Retirer")))));
   if (tout.length > 6) histoire.append(el("button", { class: "lien", onclick: () => { toutes = !toutes; afficher(); } }, toutes ? "Voir moins" : "Tout voir"));
   afficherEtat();
 }
