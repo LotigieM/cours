@@ -105,7 +105,6 @@ summary::before{content:"";width:8px;height:8px;border:solid currentColor;border
 .ex .cor[open]>summary{background:var(--oC)}
 .ex .sol{border-left:3px solid var(--oF);margin:14px 20px 16px;padding:2px 0 2px 16px}.ex .hb{padding:0 20px 14px}
 .auto{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 20px;background:var(--soft)}.auto .btn{font-size:15px}.auto span{margin-right:4px}
-textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:16px;resize:vertical}
 .tag{font-size:13.5px;font-weight:650;border-radius:99px;padding:1px 10px;white-space:nowrap;background:var(--soft);color:var(--mut)}.t0{background:var(--rC);color:var(--rF)}.t1{background:var(--oC);color:var(--oF)}.t2{background:var(--gC);color:var(--gF)}
 .q{border:2px solid var(--act);border-radius:14px;padding:18px 20px;margin:22px 0;background:var(--bg)}
 .q .lab{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14.5px;margin-bottom:8px}.q .qt{font-weight:650;font-size:18px;margin-bottom:14px}
@@ -294,7 +293,6 @@ function fusion(a,b){const z=Math.max(a.z||0,b.z||0),r={...VIDE(),nm:{},j:{}},jz
 // remplace la progression par une version fusionnée, sans déranger ce qui est en train d'être fait à l'écran
 function adopte(n){if(stable(n)===stable(fusion(S,{})))return;const x=stable(S.x);S=n;ecrit();
  const p=location.hash.slice(2).split('/')[0],act=document.activeElement;
- for(const t of $$('textarea[data-n]'))if(t!=act)t.value=S.n[t.dataset.n]||'';
  if((!p||p=='sync')&&!/INPUT|SELECT/.test(act?.tagName)||p=='partiel'&&stable(S.x)!==x)route();else{nav();apres&&apres()}}
 async function appel(code,o={},q=''){const r=await fetch(DOCS+code+'-CIP'+q,{cache:'no-store',...o});return r}
 const motif=async r=>{let t='';try{t=(await r.json()).error?.message||''}catch{}return Error(r.status==403?'accès refusé par Firebase':`erreur ${r.status} ${t}`.trim())};
@@ -384,8 +382,7 @@ const next=id=>{const k=GAP[st(id).b];return k==0?'À refaire aujourd’hui.':k=
 function bindRate(d,id,cb){d.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;rate(id,+b.dataset.g);$$('[data-g]',d).forEach(x=>x.setAttribute('aria-pressed',x==b));const t=$('.tg',d);if(t)t.innerHTML=tag(id);const n=$('.nx',d);if(n)n.textContent=next(id);cb&&cb(+b.dataset.g)})}
 const cor=e=>`<details class="cor"><summary>Corrigé</summary><div class="sol">${e.s}</div>${rateBar('Ton résultat, honnêtement :')}</details>`;
 function exCard(e,o={}){const id='e:'+e.id,d=E(`<header><h3>Exercice ${e.n}. ${e.nm}</h3>${e.hp!==undefined?`<span class="pill${e.hp?' hp':''}">${e.hp?'Hors programme, mais probable':'Démonstration au programme'}</span>`:''}<span class="src">${[o.ch?`Chapitre ${e.c}`:'',e.src].filter(Boolean).join(', ')}</span><span class="tg">${tag(id)}</span></header><div class="in">${e.h}</div>
- ${o.exam?'':`<details class="hint"><summary>Indice</summary><div class="hb">${e.i}</div></details>`}<details class="note"><summary>Mon brouillon</summary><div class="hb"><textarea aria-label="Brouillon de l’exercice ${e.n}" placeholder="Ton plan, tes étapes, les hypothèses à vérifier"></textarea></div></details>
- ${o.exam?'':cor(e)}`,'ex');const a=$('textarea',d);a.value=S.n[e.id]||'';if(a.value)$('.note summary',d).textContent='Mon brouillon (rempli)';a.dataset.n=e.id;a.oninput=()=>{a.value?S.n[e.id]=a.value:delete S.n[e.id];(S.nm??={})[e.id]=apresLe(S.nm[e.id]);save()};bindRate(d,id);return d}
+ ${o.exam?'':`<details class="hint"><summary>Indice</summary><div class="hb">${e.i}</div></details>`}${o.exam?'':cor(e)}`,'ex');bindRate(d,id);return d}
 // ---------- QCM ----------
 const TY={T:'théorie',C:'calcul',H:'hypothèses',D:'démonstrations'},qLab=q=>`${q.c<NC?'Chapitre '+q.c:'Check-list'}, ${TY[q.y]}${q.d?', difficile':''}`;
 const mot=(b,t)=>b.append(Object.assign(document.createElement('b'),{className:'r',textContent:t}));
